@@ -16,7 +16,7 @@ Find out what the owner wants and why, before anything is designed or built. Thi
 
 ## 1. Look before asking
 
-First follow `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md`: approved planning documents wait on the branch `docs/planning` until the owner merges them.
+First follow `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md`: approved planning documents wait on the branch `docs/planning` until the owner merges them. Then follow `${CLAUDE_PLUGIN_ROOT}/references/documents.md`: the settings say where each document is, and paths below are only the defaults.
 
 Read what the owner pointed at and what the repository already holds. Never ask what is already answered there. If `docs/product/brief.md` exists, say what it covers and ask whether to change it or start over.
 

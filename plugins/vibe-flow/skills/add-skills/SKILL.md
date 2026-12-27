@@ -10,7 +10,7 @@ Technology, if given: $ARGUMENTS
 
 Write every message to the owner in the project's chat language: `chat_language` in CLAUDE.md, or what CLAUDE.md says in other words. This holds from the first message, also when the owner typed only a command. Files are in English.
 
-First follow `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md`: approved planning documents wait on the branch `docs/planning` until the owner merges them.
+First follow `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md`: approved planning documents wait on the branch `docs/planning` until the owner merges them. Then follow `${CLAUDE_PLUGIN_ROOT}/references/documents.md`: the settings say where each document is, and paths below are only the defaults.
 
 Installed skills steer every later session, so each one must be official, read in full, and needed.
 

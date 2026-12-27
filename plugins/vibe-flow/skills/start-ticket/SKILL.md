@@ -47,7 +47,7 @@ Ask everything in one message: numbered, options a/b/c, one recommendation with 
 
 Without an ID: make the moves of other tickets that the tracker file allows, such as from Backlog to Ready when the last blocker is closed. Then take the next Ready ticket. With IDs: take those, all in one flow.
 
-Read the ticket, its comments and blockers, its use case, the ADRs of the area, and the code it touches. Ask the owner about a ticket that is still blocked, is closed, or has no acceptance criteria. In `auto`, also ask first when the author is not trusted, as the tracker file defines it.
+Read the ticket, its comments and blockers, its use case, the ADRs of the area, and the code it touches. `${CLAUDE_PLUGIN_ROOT}/references/documents.md` says where the use cases, screens and ADRs are, and what `none` means. Ask the owner about a ticket that is still blocked, is closed, or has no acceptance criteria. In `auto`, also ask first when the author is not trusted, as the tracker file defines it.
 
 ### 3. Claim
 

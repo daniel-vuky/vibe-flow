@@ -16,7 +16,7 @@ Read `## Flow settings` in CLAUDE.md or CLAUDE.local.md. If `tracker`, `tracker_
 
 Follow `${CLAUDE_PLUGIN_ROOT}/references/tracker-<tracker>.md` for everything on the tracker. If that file does not exist, this plugin does not support that tracker yet: say so and stop. **The owner connects the tracker; you only check it.** When the check fails, stop and say exactly what they need to do.
 
-For all use cases, also read them, the screens and the ADRs, on the branch that `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md` says. If the use cases or the ADRs are not approved, say which command comes first, and stop.
+For all use cases, also read them, the screens and the ADRs, where `${CLAUDE_PLUGIN_ROOT}/references/documents.md` says, on the branch that `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md` says. If the use cases or the ADRs are not approved, say which command comes first, and stop.
 
 ## 2. Draft
 
@@ -39,7 +39,7 @@ Each ticket has this body:
 
 Labels: the kind of work (`feature`, `bug`, `chore`) and the area, using labels that exist where possible. A ticket is blocked by another only when it really cannot start before it. No secrets, real customer data or private names in a ticket.
 
-Look up every ID on the tracker. What exists is left alone and shown as existing.
+Look up every ID on the tracker, and in a project that had tickets before, also look for a ticket about the same thing under another title. What exists is left alone and shown as existing.
 
 ## 3. Get one yes for all
 

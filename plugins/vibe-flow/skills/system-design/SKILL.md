@@ -7,7 +7,7 @@ description: Decide the tech stack, where the project runs, its data and its sec
 
 Write every message to the owner in the project's chat language: `chat_language` in CLAUDE.md, or what CLAUDE.md says in other words. This holds from the first message, also when the owner typed only a command. Files are in English.
 
-First follow `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md`: approved planning documents wait on the branch `docs/planning` until the owner merges them.
+First follow `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md`: approved planning documents wait on the branch `docs/planning` until the owner merges them. Then follow `${CLAUDE_PLUGIN_ROOT}/references/documents.md`: the settings say where each document is, and paths below are only the defaults.
 
 ## 1. Look
 
@@ -29,7 +29,7 @@ Start the message with the proposed whole in five lines or a small diagram, so t
 
 One for each decision that later work depends on, usually four to eight, following `${CLAUDE_PLUGIN_ROOT}/skills/add-adr/SKILL.md` for the folder and format, with status `Proposed`. The trust boundaries are one of them.
 
-The README of the ADR folder starts with `- **Status:** Draft` and holds the list and a short overview of the parts and how they talk to each other.
+The README of the ADR folder comes before the ADRs (in a folder that had documents before, follow `documents.md` instead and add no README). It starts with `- **Status:** Draft` and holds the list and a short overview of the parts and how they talk to each other.
 
 Fill in the project part of CLAUDE.md, outside the vibe-flow block: what the project is and what it never does, the commands as they will be, and links to the ADRs. Keep it short.
 
