@@ -1,0 +1,6 @@
+{
+  "name": "vibe-flow",
+  "version": "0.1.0",
+  "description": "From an idea to reviewed pull requests: brief, use cases, UI design, ADRs, tickets, and one command to work a ticket.",
+  "author": { "name": "Daniel Vu" }
+}

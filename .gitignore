@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+
+# Maintenance only, kept on the maintainer's machine
+/tests/
+/Makefile

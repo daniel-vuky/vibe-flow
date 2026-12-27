@@ -1,0 +1,12 @@
+{
+  "name": "vibe-flow",
+  "description": "The vibe-flow plugin: from an idea to reviewed pull requests, one approved step at a time.",
+  "owner": { "name": "Daniel Vu" },
+  "plugins": [
+    {
+      "name": "vibe-flow",
+      "source": "./plugins/vibe-flow",
+      "description": "From an idea to reviewed pull requests: brief, use cases, UI design, ADRs, tickets, and one command to work a ticket."
+    }
+  ]
+}
