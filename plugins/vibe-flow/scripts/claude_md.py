@@ -11,7 +11,7 @@ import re
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 BLOCKS = Path(__file__).resolve().parent.parent / "templates" / "blocks"
 BEGIN = re.compile(r"^<!-- vibe-flow:begin version=(\d+) -->\s*$")
@@ -44,6 +44,13 @@ DEFAULTS = [
     ("tracker_statuses", "Backlog, Ready, In progress, In review, Done"),
     ("assignee", UNSET),
 ]
+# Where the planning documents are: a file or folder in the project, or "none".
+DOCUMENTS = {
+    "brief": "docs/product/brief.md",
+    "use_cases": "docs/use-cases",
+    "ui_design": "docs/ui-design",
+    "adrs": "docs/decisions",
+}
 
 
 class Refused(Exception):
@@ -148,8 +155,42 @@ def last_text(lines: List[str], start: int, end: int) -> int:
     return end
 
 
-def merge_settings(lines: List[str], wanted: Dict[str, str], notes: List[str]) -> List[str]:
-    values = {**dict(DEFAULTS), **wanted}
+def document_defaults(root: Path, notes: List[str]) -> Dict[str, str]:
+    result, named = dict(DOCUMENTS), root / ".adr-dir"
+    if named.is_file():
+        folder = (named.read_text("utf-8", "replace").strip().splitlines() or [""])[0].strip()
+        try:
+            result["adrs"] = inside_path(root, "adrs", folder)
+        except Refused as why:
+            notes.append(f".adr-dir was not used. {why}")
+    return result
+
+
+def inside_path(root: Path, key: str, value: str) -> str:
+    path = Path(value)
+    odd = value.lower() == "none" or re.search(r"\s#|[\x00-\x1f`*\ufffd]", value)
+    try:
+        if odd or path.is_absolute() or ".." in path.parts or root not in (root / path).resolve().parents:
+            raise Refused(f"{key}: '{value}' is not a path inside the project that can be used here.")
+    except (OSError, RuntimeError):  # links that go round
+        raise Refused(f"{key}: '{value}' cannot be followed.")
+    return path.as_posix()
+
+
+def document_path(root: Path, key: str, value: str, default: str) -> str:
+    """The owner's path as it is stored; refuses one that leads nowhere."""
+    if value.lower() == "none":
+        return "none"
+    path = inside_path(root, key, value)
+    if path != default and not (root / path).exists():
+        raise Refused(f"{key}: '{value}' does not exist.")
+    return path
+
+
+def merge_settings(
+    lines: List[str], wanted: Dict[str, str], replace: Set[str], notes: List[str], documents: Dict[str, str]
+) -> List[str]:
+    values = {**dict(DEFAULTS), **documents, **wanted}
     found = section(lines, SETTINGS_HEADING)
     if found is None:
         listing = [f"- {key}: {value}" for key, value in values.items()]
@@ -169,7 +210,7 @@ def merge_settings(lines: List[str], wanted: Dict[str, str], notes: List[str]) -
         comment = re.search(r"\s+#.*$", match[2])
         present.add(key)
         if key in wanted and value != wanted[key]:
-            if value in ("", UNSET) or value.startswith("<"):
+            if key in replace or value in ("", UNSET, documents.get(key)) or value.startswith("<"):
                 result[i] = f"- {key}: {wanted[key]}" + ("  " + comment[0].strip() if comment else "")
             else:
                 notes.append(f"{key} is already '{value}'; '{wanted[key]}' was not written.")
@@ -294,12 +335,19 @@ def make_plan(args: argparse.Namespace) -> Plan:
     ending = unix[len(content) :] if text.strip() else "\n"
     lines = content.split("\n") if text.strip() else []
 
+    documents = document_defaults(root, notes)
+    known = {**dict(DEFAULTS), **documents}
     wanted = {}
-    for pair in args.set:
+    replace = {pair.partition("=")[0] for pair in args.change}
+    if replace & {pair.partition("=")[0] for pair in args.set}:
+        raise Refused("Use --set or --change for a setting, not both.")
+    for pair in args.set + args.change:
         key, _, value = pair.partition("=")
-        if key not in dict(DEFAULTS) or not value.strip() or "\n" in value:
-            raise Refused(f"--set {pair}: use one of {', '.join(dict(DEFAULTS))} with a value.")
+        if key not in known or not value.strip() or "\n" in value:
+            raise Refused(f"{pair}: use one of {', '.join(known)} with a value.")
         wanted[key] = value.strip()
+        if key in documents:
+            wanted[key] = document_path(root, key, wanted[key], documents[key])
 
     hand_edits = ""
     has_agents = (root / "AGENTS.md").exists() and not (args.local and (root / "CLAUDE.md").exists())
@@ -328,7 +376,7 @@ def make_plan(args: argparse.Namespace) -> Plan:
             else:
                 state = "current" if int(begin[1]) == latest() else "outdated"
             lines = lines[: block[0]] + render_block().split("\n") + lines[block[1] + 1 :]
-    lines = merge_settings(lines, wanted, notes)
+    lines = merge_settings(lines, wanted, replace, notes, documents)
     if args.overrides:
         lines = add_overrides(lines, Path(args.overrides).read_text(encoding="utf-8"))
 
@@ -363,6 +411,7 @@ def parser(description: str) -> argparse.ArgumentParser:
     p.add_argument("--target", help="CLAUDE.md or .claude/CLAUDE.md, when both exist")
     p.add_argument("--local", action="store_true", help="use CLAUDE.local.md and change no tracked file")
     p.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="fill in a setting that has no value")
+    p.add_argument("--change", action="append", default=[], metavar="KEY=VALUE", help="replace the value a setting has")
     p.add_argument("--replace-edited", action="store_true", help="the owner decided what happens to the hand edits")
     p.add_argument("--overrides", metavar="FILE", help="text to add under Project overrides")
     p.add_argument("--attribution-off", action="store_true", help="turn off commit and pull request attribution")

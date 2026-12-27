@@ -51,7 +51,7 @@ It goes through all planning steps, asks its questions, and stops for your appro
 
 Planning documents wait on one branch, `docs/planning`. Merge its pull request before the first ticket.
 
-**An existing project.** Add the shared rules and settings:
+**An existing project.** Add the shared rules and settings. Setup looks for a brief, use cases, a UI design and ADRs you already have, and asks for the path of each, so later commands use them where they are instead of writing new ones:
 
 ```text
 /vibe-flow:setup
@@ -95,7 +95,7 @@ By default it asks you about anything unclear. With `auto` it settles simple, sa
 
 ## Settings
 
-`/vibe-flow:setup` writes these to the project's `CLAUDE.md`. Edit them there.
+`/vibe-flow:setup` writes these to the project's `CLAUDE.md`. Edit them there, or ask setup to change one.
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -106,6 +106,10 @@ By default it asks you about anything unclear. With `auto` it settles simple, sa
 | `tracker_project` | `unset` | `<owner>/<number>` of the GitHub Project, or `<site>/<KEY>` of the Jira project, such as `acme.atlassian.net/SHOP` |
 | `tracker_statuses` | `Backlog, Ready, In progress, In review, Done` | The names of the five states on your board, in that order |
 | `assignee` | `unset` | The GitHub login that tickets and pull requests are assigned to. Jira tickets go to the Atlassian account you connected |
+| `brief` | `docs/product/brief.md` | Where the product brief is. For this and the next three: a file or folder in the project, or `none` if the project does without |
+| `use_cases` | `docs/use-cases` | Where the requirements are |
+| `ui_design` | `docs/ui-design` | Where the screens are |
+| `adrs` | `docs/decisions` | Where the technical decisions are. Starts as the folder in `.adr-dir`, if there is one |
 
 Models are `opus`, `fable`, `sonnet` or `haiku`. If the review model is unavailable, the run stops and tells you; it never quietly uses another one.
 

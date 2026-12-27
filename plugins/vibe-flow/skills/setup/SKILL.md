@@ -13,7 +13,7 @@ Two scripts do the editing. Never write the block or the settings by hand, and n
 - `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/claude_md_diff.py"` shows the change and a plan ID. It writes nothing.
 - `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/claude_md_apply.py"` takes the same options plus `--plan <ID>` and writes exactly that change.
 
-Options: `--root <folder>`, `--name <title of a new file>`, `--set key=value` (repeatable; fills in only a setting that has no value), `--target`, `--local`, `--replace-edited`, `--overrides <file>`, `--attribution-off`.
+Options: `--root <folder>`, `--name <title of a new file>`, `--set key=value` (repeatable; fills in only a setting that has no value, or a document path that is still the default), `--change key=value` (repeatable; replaces the value a setting has, only for a change the owner asked for), `--target`, `--local`, `--replace-edited`, `--overrides <file>`, `--attribution-off`.
 
 If `python3` is missing, stop and say so. Claude Code may ask the owner for permission to run a script; if that is refused, stop there too.
 
@@ -21,8 +21,10 @@ If `python3` is missing, stop and say so. Claude Code may ask the owner for perm
 
 From the repository's top folder, or the current folder when there is no repository, run the dry run without options. Read the project's CLAUDE.md, AGENTS.md, README, `git remote -v`, and the names in `.claude/skills/`.
 
+Then look for the documents that `/vibe-flow:new-project` would prepare, under any name and in any folder: a product brief or PRD, use cases or requirements, a UI design, and ADRs or design decisions (`.adr-dir` names their folder). Open each candidate far enough to know what it is.
+
 - **refused:** tell the owner the reason and what to fix, and stop. When two CLAUDE.md files exist, ask which one to use. When the rules are kept in `CLAUDE.local.md`, run it again with `--local`.
-- **Nothing to change**, and all settings have a value: say so and stop.
+- **Nothing to change**, and all settings have a value: show the settings, say how to change one, and stop, unless the owner already asked for a change.
 
 ## 2. Ask
 
@@ -30,6 +32,11 @@ Everything in one message: numbered questions, options a/b/c, one recommendation
 
 - `chat_language`, `code_model` and `review_model` (`opus`, `fable`, `sonnet` or `haiku`; recommend two different ones), when the file is new.
 - `tracker` (`github` or `jira`), `tracker_project` (`<owner>/<number>` of the GitHub Project, or `<site>/<KEY>` of the Jira project, such as `acme.atlassian.net/SHOP`) and `assignee` (a GitHub login, also with Jira). In a public repository, say that the Jira site's name becomes public with the settings. They may stay `unset` until tickets are made. The owner connects the tracker themselves; do not sign in or create a board here.
+- **Documents that already exist**, unless the settings already name them or the project has no files of its own yet. Show one table with a row for each of the four: brief, use cases, UI design, ADRs; what you found, with its path; and your recommendation. For each row the owner chooses:
+  a) use it where it is: the path you found, or one the owner types;
+  b) there is none yet: keep the default path, and vibe-flow writes it later;
+  c) the project does without it: `none`.
+  Ask this also when you found nothing, since you may have missed it. Name a document that looks unfinished or outdated: with a) it counts as approved unless it says otherwise. One path per row; for documents in several places, ask which folder or index file leads. A document outside the repository has to be copied in first; offer it with the default path. Pass the answers as `--set brief=...`, `use_cases`, `ui_design` and `adrs`. Setup itself never moves, copies over or rewrites a document.
 - Where the rules go, only if other people work in this repository: a) `CLAUDE.md`, shared with everyone; b) `CLAUDE.local.md` (`--local`), which changes no tracked file.
 - Whether to turn off Claude Code's own `Co-Authored-By` and "Generated with" lines for this project (`--attribution-off`). Recommend yes, because the shared rules leave them out.
 - **Rules that clash.** Compare the project's own text with the shared rules in the diff. For each contradiction, quote both with file and line, and ask: a) keep the project's rule (the text outside the block wins); b) change the project's text, showing the new words. Name plain repetitions together in one question. Never edit the owner's text without a yes to that edit.

@@ -10,7 +10,7 @@ Request, if given: $ARGUMENTS
 
 Write every message to the owner in the project's chat language: `chat_language` in CLAUDE.md, or what CLAUDE.md says in other words. This holds from the first message, also when the owner typed only a command. Files are in English.
 
-First follow `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md`: approved planning documents wait on the branch `docs/planning` until the owner merges them.
+First follow `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md`: approved planning documents wait on the branch `docs/planning` until the owner merges them. Then follow `${CLAUDE_PLUGIN_ROOT}/references/documents.md`: the settings say where each document is, and paths below are only the defaults.
 
 Use cases are the requirements: everything later is checked against them. Describe what people do and what the system answers, not how it is built. No technology.
 
@@ -26,7 +26,7 @@ In the same message, ask what the brief leaves open and would change a use case.
 
 ## 3. Write
 
-One file per use case, `docs/use-cases/UC-NN-<slug>.md`:
+The README comes first (in a folder that had documents before, follow `documents.md` instead and add no README), then one file per use case, `docs/use-cases/UC-NN-<slug>.md`:
 
 ```markdown
 # UC-NN: <Name>

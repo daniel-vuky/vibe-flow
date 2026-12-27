@@ -12,7 +12,7 @@ Write every message to the owner in the project's chat language: `chat_language`
 
 Unless you are on a ticket's branch, first follow `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md`: the newest ADRs may be waiting on `docs/planning`.
 
-ADRs live in the folder that `.adr-dir` names, else `docs/decisions/`. Follow the format the project's ADRs already have; the one below is for a project without any.
+ADRs live where `adrs` in the flow settings says, by `${CLAUDE_PLUGIN_ROOT}/references/documents.md`. Follow the format the project's ADRs already have; the one below is for a project without any.
 
 ## 1. Look
 
