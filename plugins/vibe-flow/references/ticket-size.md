@@ -16,3 +16,4 @@ Otherwise it is **simple**. In doubt, it is complex. A simple ticket that turns 
 |---|---|---|
 | Spec and plan | None | Written by `code_model`, reviewed by `review_model` |
 | Code review | Once, on the whole branch | After each task or review group, then the whole branch |
+| Security review | None | Once, after the whole branch, when the first point above applies: `security-review.md` |

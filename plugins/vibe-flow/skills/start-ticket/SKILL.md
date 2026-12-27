@@ -55,7 +55,7 @@ Create `<type>/<first ticket ID>-<slug>` from the up-to-date default branch, wit
 
 ### 4. Size
 
-Use `${CLAUDE_PLUGIN_ROOT}/references/ticket-size.md`. Say in one line which size and why.
+Use `${CLAUDE_PLUGIN_ROOT}/references/ticket-size.md`. Say in one line which size and why, and whether the ticket gets the security review. If it does, check `node --version` now, so that a missing Node.js is one of the questions in step 5.
 
 ### 5. Ask
 
@@ -77,6 +77,8 @@ When it reports: `question` or `blocked`, settle it by the table and send the an
 
 Follow `${CLAUDE_PLUGIN_ROOT}/references/review-loop.md`: once for a simple ticket; after each task or review group and then for the whole branch when it is complex. `${CLAUDE_PLUGIN_ROOT}/references/security-guide.md` says which security guidance a reviewer reads, if any.
 
+Then, when the ticket touches sign-in, permissions, secrets or another security boundary, follow `${CLAUDE_PLUGIN_ROOT}/references/security-review.md`. Decide this again from the finished diff, not only from the size you gave the ticket at the start.
+
 ### 9. Verify
 
 Run the project's full check yourself and read the output. Go through every acceptance criterion and note how it was checked. A failure goes back to an implementer, and the fix through a second look.
@@ -85,8 +87,8 @@ Run the project's full check yourself and read the output. Go through every acce
 
 1. `git fetch`; if the default branch moved on, merge it into this branch, let an implementer solve conflicts, and run the checks again.
 2. If a commit that is not pushed yet has a `Co-Authored-By` line, remove the line.
-3. Push the branch and open the pull request, assigned to `assignee`, with title, labels and the line for each finished ticket as the tracker file says. The body also has: what changed, each acceptance criterion with how it was checked, decisions made without asking, the final review with its model and verdict, and open Medium and Low findings with a reason.
-4. Move the tickets to In review. Delete the run file and its diff files.
+3. Push the branch and open the pull request, assigned to `assignee`, with title, labels and the line for each finished ticket as the tracker file says. The body also has: what changed, each acceptance criterion with how it was checked, decisions made without asking, the final review with its model and verdict, for a security boundary the security review or why it did not run, and open Medium and Low findings with a reason.
+4. Move the tickets to In review. Delete the run file, its diff files and the `security-*` files next to it.
 
 ### 11. Report
 

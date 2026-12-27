@@ -3,7 +3,7 @@
 A [Claude Code](https://code.claude.com/docs) plugin that takes a project from an idea to pull requests, one approved step at a time.
 
 - **You approve** every planning document and the ticket list.
-- **One model builds** each ticket and **a different one reviews** it.
+- **One model builds** each ticket and **a different one reviews** it. Tickets that touch sign-in, permissions or secrets get a security review as well.
 - **Only you merge.**
 
 ```mermaid
@@ -18,6 +18,7 @@ You need:
 - **Git and a GitHub repository.** Pull requests are opened there.
 - **[GitHub CLI](https://cli.github.com)**, signed in with `gh auth login`.
 - **Python 3.9 or newer**, as `python3`. Two small parts of the plugin are Python scripts: one adds settings to your `CLAUDE.md` without touching your own text, the other blocks merging while a ticket is in progress. There are no packages to install, and your project can use any language.
+- **[Node.js](https://nodejs.org)**, only for the security review of tickets and for full security audits.
 
 Then, in Claude Code:
 
@@ -87,7 +88,7 @@ All start with `/vibe-flow:`.
 | `create-ticket` | Tickets for all use cases, or for one bug or feature |
 | `start-ticket` | A reviewed pull request for a ticket |
 | `add-adr` | One more technical decision |
-| `security-audit` | A security review with Cloudflare's skill. A full audit also needs Node.js |
+| `security-audit` | A security review with Cloudflare's skill, whenever you ask for one |
 
 ## Settings
 

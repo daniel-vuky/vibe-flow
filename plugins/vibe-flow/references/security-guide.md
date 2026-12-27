@@ -15,4 +15,4 @@ Files are in `skills/security-audit/` of this plugin. Give a reviewer the absolu
 | Desktop or mobile apps, local sockets | `DESKTOP-MOBILE-AND-LOCAL-IPC.md` |
 | Native code, binary parsing | `MEMORY-SAFETY-AND-BINARY.md` |
 
-Use them as a list of what to look for. The report keeps this plugin's own four sections. The full audit of that skill runs only when the owner asks for one.
+Use them as a list of what to look for. The report keeps this plugin's own four sections. A ticket that touches a security boundary also gets the review in `security-review.md`. The full audit of that skill runs only when the owner asks for one.
