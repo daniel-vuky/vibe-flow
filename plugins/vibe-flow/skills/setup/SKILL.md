@@ -63,4 +63,4 @@ Only after a clear yes, and in this order:
 5. If files under `docs/superpowers/` are tracked, leave them and say so.
 6. In a new file, offer to fill in Commands and Architecture later, when they are known. Do not invent them.
 
-If `/vibe-flow:new-project` started this step, continue with its instructions. Otherwise say what comes next: `/vibe-flow:new-project` for a new project, `/vibe-flow:start-ticket` for one that has tickets. If the commit is on `docs/planning`, that branch has to be merged first: offer to push it and open the pull request; never merge.
+If `/vibe-flow:new-project` started this step, continue with its instructions. Otherwise say what comes next: `/vibe-flow:new-project` for a new project, `/vibe-flow:start-ticket` for one that has tickets. If the commit is on `docs/planning`, that branch has to be merged first: offer to push it and open the pull request by `${CLAUDE_PLUGIN_ROOT}/references/pull-request.md`; never merge.

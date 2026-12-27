@@ -10,4 +10,4 @@ Every planning step reads and commits on `docs/planning`, so that one pull reque
 
 **No repository, or no commit yet.** Say so when you ask for the first approval: a yes also runs `git init` where needed and makes a first commit on the default branch. That commit holds what `/vibe-flow:setup` wrote (CLAUDE.md, `.gitignore`, `.claude/settings.json`) if it is not committed yet, with the message `chore: set up vibe-flow`; without such files it is empty, `chore: start repository`.
 
-**Pull request.** Only when the owner says yes: push and open one pull request for all planning documents. If the remote is still empty, push the default branch first, or `docs/planning` would become the default. The owner merges; never you.
+**Pull request.** Only when the owner says yes: push and open one pull request for all planning documents, by `pull-request.md` in this folder. If the remote is still empty, push the default branch first, or `docs/planning` would become the default. The owner merges; never you.

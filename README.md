@@ -4,7 +4,7 @@ A [Claude Code](https://code.claude.com/docs) plugin that takes a project from a
 
 - **You approve** every planning document and the ticket list.
 - **One model builds** each ticket and **a different one reviews** it. Tickets that touch sign-in, permissions or secrets get a security review as well.
-- **Only you merge.**
+- **Only you merge.** Every pull request comes assigned and labelled.
 
 ```mermaid
 flowchart LR
@@ -102,7 +102,7 @@ They are in `CLAUDE.md`, under `## Flow settings`. Edit them there or ask `setup
 | `tracker` | `unset` | `github` or `jira` |
 | `tracker_project` | `unset` | GitHub: `<owner>/<project number>`. Jira: `<site>/<KEY>`, such as `acme.atlassian.net/SHOP` |
 | `tracker_statuses` | `Backlog, Ready, In progress, In review, Done` | Your names for the five states, in this order |
-| `assignee` | `unset` | GitHub login for tickets and pull requests. Jira tickets go to the account you connected |
+| `assignee` | `unset` | GitHub login for tickets and pull requests. While unset, pull requests go to the account `gh` is signed in with. Jira tickets go to the account you connected |
 | `brief` | `docs/product/brief.md` | File or folder, or `none` if the project does without. The same goes for the next three |
 | `use_cases` | `docs/use-cases` | |
 | `ui_design` | `docs/ui-design` | |

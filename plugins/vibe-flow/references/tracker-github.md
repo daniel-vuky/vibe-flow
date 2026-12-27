@@ -46,4 +46,4 @@ After moving a ticket, read it back once. If a command fails half-way, say what 
 
 The ticket ID in the branch, the commits and the title is the one from planning (`UC-07`), or the issue number (`12`) for a ticket without one.
 
-`gh pr create --base <default branch> --title "feat(auth): add sign-in (UC-07)" --body-file <file> --assignee <login> --label <label>`, with the ticket's labels. The body has `Closes #12` for each ticket it finishes. The board moves tickets to Done by itself when the pull request is merged, if that workflow is on; otherwise the owner does.
+Open it by `pull-request.md` in this folder, with a title such as `feat(auth): add sign-in (UC-07)`. The body has `Closes #12` for each ticket it finishes. The board moves tickets to Done by itself when the pull request is merged, if that workflow is on; otherwise the owner does.

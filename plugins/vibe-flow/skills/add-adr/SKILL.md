@@ -59,4 +59,4 @@ Summarise the ADR and what the review changed. Ask the owner to approve it, and 
 
 Only a clear yes is approval. Then set `Status` to `Accepted`, set the old ADR's status to `Superseded by NNNN` if there is one, and commit only these files: `docs(adr): NNNN <decision>`. An accepted ADR is never edited again, except its Status line.
 
-Go back to the command that needed the decision, if there is one. On a branch of its own, offer to push it and open a pull request; never merge.
+Go back to the command that needed the decision, if there is one. On a branch of its own, offer to push it and open a pull request by `${CLAUDE_PLUGIN_ROOT}/references/pull-request.md`; never merge.
