@@ -29,7 +29,7 @@ From the repository's top folder, or the current folder when there is no reposit
 Everything in one message: numbered questions, options a/b/c, one recommendation each. Ask only what the project does not answer:
 
 - `chat_language`, `code_model` and `review_model` (`opus`, `fable`, `sonnet` or `haiku`; recommend two different ones), when the file is new.
-- `tracker` (`github`; Jira is not supported yet), `tracker_project` (`<owner>/<number>` of the GitHub Project) and `assignee`. They may stay `unset` until tickets are made. The owner connects the tracker themselves; do not sign in or create a board here.
+- `tracker` (`github` or `jira`), `tracker_project` (`<owner>/<number>` of the GitHub Project, or `<site>/<KEY>` of the Jira project, such as `acme.atlassian.net/SHOP`) and `assignee` (a GitHub login, also with Jira). In a public repository, say that the Jira site's name becomes public with the settings. They may stay `unset` until tickets are made. The owner connects the tracker themselves; do not sign in or create a board here.
 - Where the rules go, only if other people work in this repository: a) `CLAUDE.md`, shared with everyone; b) `CLAUDE.local.md` (`--local`), which changes no tracked file.
 - Whether to turn off Claude Code's own `Co-Authored-By` and "Generated with" lines for this project (`--attribution-off`). Recommend yes, because the shared rules leave them out.
 - **Rules that clash.** Compare the project's own text with the shared rules in the diff. For each contradiction, quote both with file and line, and ask: a) keep the project's rule (the text outside the block wins); b) change the project's text, showing the new words. Name plain repetitions together in one question. Never edit the owner's text without a yes to that edit.

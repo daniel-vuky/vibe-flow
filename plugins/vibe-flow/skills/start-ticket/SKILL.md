@@ -27,7 +27,7 @@ The run file is `docs/superpowers/runs/<branch>.md`, one per branch and never co
 |---|---|---|
 | An unclear requirement, or a simple and safe choice | Ask | Take your recommendation; list it in the pull request |
 | Against an ADR or the reviewed spec or plan, or a new ADR is needed | Ask | Ask |
-| Risk: losing data, weakening security, spending money, installing on the host, or changing something outside this repository other than this run's branch, pull request and tickets, and moving unblocked tickets to Ready | Ask | Ask |
+| Risk: losing data, weakening security, spending money, installing on the host, or changing something outside this repository other than this run's branch, pull request and tickets, and the moves of other tickets that the tracker file allows | Ask | Ask |
 | Something only the owner can do, such as signing in | Ask | Ask |
 
 Ask everything in one message: numbered, options a/b/c, one recommendation with its reason, naming the file and line where it matters. Repeat open questions in full. Then end the message and wait. A simple ticket with clear requirements needs no question at all. `auto` changes only what you ask, never what you are allowed to do.
@@ -45,13 +45,13 @@ Ask everything in one message: numbered, options a/b/c, one recommendation with 
 
 ### 2. Pick
 
-Without an ID: move tickets whose blockers are all closed from Backlog to Ready, then take the next Ready ticket. With IDs: take those, all in one flow.
+Without an ID: make the moves of other tickets that the tracker file allows, such as from Backlog to Ready when the last blocker is closed. Then take the next Ready ticket. With IDs: take those, all in one flow.
 
-Read the ticket, its comments and blockers, its use case, the ADRs of the area, and the code it touches. Ask the owner about a ticket that is still blocked, is closed, or has no acceptance criteria. In `auto`, also ask first when the author has no write access to the repository.
+Read the ticket, its comments and blockers, its use case, the ADRs of the area, and the code it touches. Ask the owner about a ticket that is still blocked, is closed, or has no acceptance criteria. In `auto`, also ask first when the author is not trusted, as the tracker file defines it.
 
 ### 3. Claim
 
-Create `<type>/<first ticket ID>-<slug>` from the up-to-date default branch, then the run file, then move the tickets to In progress. If someone else is assigned, ask first.
+Create `<type>/<first ticket ID>-<slug>` from the up-to-date default branch, with the ID the tracker file names for branches and commits, then the run file, then move the tickets to In progress. If someone else is assigned, ask first.
 
 ### 4. Size
 
@@ -85,7 +85,7 @@ Run the project's full check yourself and read the output. Go through every acce
 
 1. `git fetch`; if the default branch moved on, merge it into this branch, let an implementer solve conflicts, and run the checks again.
 2. If a commit that is not pushed yet has a `Co-Authored-By` line, remove the line.
-3. Push the branch and open the pull request, assigned to `assignee`, with the ticket's labels, and in the body: what changed, a closing line for each finished ticket, each acceptance criterion with how it was checked, decisions made without asking, the final review with its model and verdict, and open Medium and Low findings with a reason.
+3. Push the branch and open the pull request, assigned to `assignee`, with title, labels and the line for each finished ticket as the tracker file says. The body also has: what changed, each acceptance criterion with how it was checked, decisions made without asking, the final review with its model and verdict, and open Medium and Low findings with a reason.
 4. Move the tickets to In review. Delete the run file and its diff files.
 
 ### 11. Report
