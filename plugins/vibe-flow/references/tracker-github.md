@@ -23,9 +23,9 @@ The state names below are the defaults. Use the project's own names from `tracke
 | Next ticket | The first of those from this repository with the highest `priority`, if the board has that field (first option is highest); otherwise the first |
 | A ticket by its ID (`UC-07`, `SU-01`) | `gh issue list --state all --search 'UC-07 in:title' --json number,title,state,url`, then keep only titles that start with `UC-07:`, or with the ID and one letter, `UC-07a:`, for a use case that was split |
 | One ticket | `gh issue view 12 --json number,title,body,state,labels,assignees,author,comments,blockedBy,url` |
-| May the author change this repository | `gh api repos/{owner}/{repo}/collaborators/<login>/permission --jq .permission` gives `admin` or `write` |
+| Trusted author | May change this repository: `gh api repos/{owner}/{repo}/collaborators/<login>/permission --jq .permission` gives `admin` or `write` |
 
-A blocker counts as open while its `state` is `OPEN`. Items whose issue is in another repository belong to another project: leave them alone.
+A blocker counts as open while its `state` is `OPEN`. Items whose issue is in another repository belong to another project: leave them alone. When you choose the next ticket, you may move each ticket that has blockers, all of them closed, from Backlog to Ready without asking. The owner moves the rest.
 
 ## Write
 
@@ -44,4 +44,6 @@ After moving a ticket, read it back once. If a command fails half-way, say what 
 
 ## Pull request
 
-`gh pr create --base <default branch> --title "feat(auth): add sign-in (UC-07)" --body-file <file> --assignee <login> --label <label>`. The body has `Closes #12` for each ticket it finishes. The board moves tickets to Done by itself when the pull request is merged, if that workflow is on; otherwise the owner does.
+The ticket ID in the branch, the commits and the title is the one from planning (`UC-07`), or the issue number (`12`) for a ticket without one.
+
+`gh pr create --base <default branch> --title "feat(auth): add sign-in (UC-07)" --body-file <file> --assignee <login> --label <label>`, with the ticket's labels. The body has `Closes #12` for each ticket it finishes. The board moves tickets to Done by itself when the pull request is merged, if that workflow is on; otherwise the owner does.

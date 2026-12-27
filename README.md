@@ -19,15 +19,25 @@ In Claude Code:
 /plugin install vibe-flow@vibe-flow
 ```
 
-You need Git, Python 3.9 or newer, and the [GitHub CLI](https://cli.github.com). To use a GitHub Project as the ticket board, sign in yourself once; the plugin only checks the connection and never signs in for you:
+You need Git, Python 3.9 or newer, a repository on GitHub, and the [GitHub CLI](https://cli.github.com). You connect the tools yourself, once; the plugin only checks the connection and never signs in for you.
 
 ```bash
 gh auth login
 ```
 
+**Tickets on a GitHub Project** need one more permission:
+
 ```bash
 gh auth refresh -s project
 ```
+
+**Tickets in Jira** need the five states below in the project's workflow, under any names, and the Atlassian connector. Connect it in the Claude settings, or add it here and sign in with `/mcp` in Claude Code:
+
+```bash
+claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp
+```
+
+Jira support follows Atlassian's documentation and has not been tried on a real Jira site yet. Start with a test project.
 
 ## Quick start
 
@@ -92,10 +102,10 @@ By default it asks you about anything unclear. With `auto` it settles simple, sa
 | `chat_language` | `Vietnamese` | The language Claude talks to you in. Code, documents and tickets are in English |
 | `code_model` | `opus` | Writes specs, plans, code and tests |
 | `review_model` | `fable` | Reviews all of it. Use a different model than `code_model` |
-| `tracker` | `unset` | `github`. Jira is planned and not available yet |
-| `tracker_project` | `unset` | `<owner>/<number>` of the GitHub Project |
+| `tracker` | `unset` | `github` or `jira`. Pull requests are on GitHub in both cases |
+| `tracker_project` | `unset` | `<owner>/<number>` of the GitHub Project, or `<site>/<KEY>` of the Jira project, such as `acme.atlassian.net/SHOP` |
 | `tracker_statuses` | `Backlog, Ready, In progress, In review, Done` | The names of the five states on your board, in that order |
-| `assignee` | `unset` | Who tickets and pull requests are assigned to |
+| `assignee` | `unset` | The GitHub login that tickets and pull requests are assigned to. Jira tickets go to the Atlassian account you connected |
 
 Models are `opus`, `fable`, `sonnet` or `haiku`. If the review model is unavailable, the run stops and tells you; it never quietly uses another one.
 

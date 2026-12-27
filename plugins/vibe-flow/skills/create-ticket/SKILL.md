@@ -43,13 +43,13 @@ Look up every ID on the tracker. What exists is left alone and shown as existing
 
 ## 3. Get one yes for all
 
-Show one table: ID, title, labels, blocked by, size (simple or complex, by `${CLAUDE_PLUGIN_ROOT}/references/ticket-size.md`), first state, new or existing. Below it, the full text of one ticket as an example, the project they go to, and choices you made. For a single ticket, show it in full. Ask any open question in the same message, with options a/b/c and a recommendation.
+Show one table: ID, title, issue type if the tracker has them, labels, blocked by, size (simple or complex, by `${CLAUDE_PLUGIN_ROOT}/references/ticket-size.md`), first state, new or existing. Below it, the full text of one ticket as an example, the project they go to, and choices you made. For a single ticket, show it in full. Ask any open question in the same message, with options a/b/c and a recommendation.
 
 Say how many tickets a yes creates and where. End the message there. Creating nothing before a clear yes also holds for labels.
 
 ## 4. Create
 
-In the order of the table, so blockers exist first. Look each ID up again right before creating it. For each: create, add to the project, link its blockers, then set the state: the second of `tracker_statuses` (Ready) when nothing open blocks it, else the first (Backlog).
+In the order of the table, so blockers exist first. Look each ID up again right before creating it. For each: create it in the project, link its blockers, then set the state: the second of `tracker_statuses` (Ready) when nothing open blocks it, else the first (Backlog).
 
 If something fails, stop, say which tickets exist and which do not. Running the command again creates only what is missing.
 
