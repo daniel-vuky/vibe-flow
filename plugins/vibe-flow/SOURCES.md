@@ -6,7 +6,7 @@ What this plugin took from other projects, so it can be updated or audited.
 
 `skills/security-audit/` is an unchanged copy of the same folder upstream, without its own test files (`*.test.*`) and with the repository's `LICENSE` added. To update, copy the folder again at a newer commit, read the changes, and change the commit here.
 
-`references/security-review.md` runs its `diff-review/build-packet.cjs` and `diff-review/gate.cjs`. After an update, check their options and exit codes against that file.
+`references/security-review.md` runs its `diff-review/build-packet.cjs` and `diff-review/gate.cjs`. After an update, check their options, exit codes, messages and the fields of the meta file against that file.
 
 ## superpowers (obra/superpowers 7.0.2, commit 22f0b463e7a5, MIT, read on 2026-12-27)
 
