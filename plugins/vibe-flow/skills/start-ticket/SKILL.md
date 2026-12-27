@@ -27,7 +27,7 @@ The run file is `docs/superpowers/runs/<branch>.md`, one per branch and never co
 |---|---|---|
 | An unclear requirement, or a simple and safe choice | Ask | Take your recommendation; list it in the pull request |
 | Against an ADR or the reviewed spec or plan, or a new ADR is needed | Ask | Ask |
-| Risk: losing data, weakening security, spending money, installing on the host, or changing something outside this repository other than this run's branch, pull request and tickets, and the moves of other tickets that the tracker file allows | Ask | Ask |
+| Risk: losing data, weakening security, spending money, installing on the host, or changing something outside this repository other than this run's branch, pull request (with the kind label it needs, by `pull-request.md`) and tickets, and the moves of other tickets that the tracker file allows | Ask | Ask |
 | Something only the owner can do, such as signing in | Ask | Ask |
 
 Ask everything in one message: numbered, options a/b/c, one recommendation with its reason, naming the file and line where it matters. Repeat open questions in full. Then end the message and wait. A simple ticket with clear requirements needs no question at all. `auto` changes only what you ask, never what you are allowed to do.
@@ -41,7 +41,7 @@ Ask everything in one message: numbered, options a/b/c, one recommendation with 
 - The tracker answers. Follow `${CLAUDE_PLUGIN_ROOT}/references/tracker-<tracker>.md` for everything on the tracker. If that file does not exist, this plugin does not support that tracker yet: say so and stop.
 - The working tree is clean, apart from a setting you just saved and the changes of a saved run of this ticket on its own branch. Otherwise stop and list the files.
 - **Saved runs.** If there is a run file for this ticket, switch to its branch and go on from its step. If the current branch has a run for another ticket, ask: resume it, leave it, or discard its run file (never the branch or its commits).
-- For a new run: `git fetch origin`. If there is a `docs/planning` branch that is not finished, by point 2 of `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md`, stop: the owner has to merge it first. Offer to push it and open its pull request if there is none.
+- For a new run: `git fetch origin`. If there is a `docs/planning` branch that is not finished, by point 2 of `${CLAUDE_PLUGIN_ROOT}/references/planning-branch.md`, stop: the owner has to merge it first. Offer to push it and open its pull request, by `${CLAUDE_PLUGIN_ROOT}/references/pull-request.md`, if there is none.
 
 ### 2. Pick
 
@@ -87,8 +87,8 @@ Run the project's full check yourself and read the output. Go through every acce
 
 1. `git fetch`; if the default branch moved on, merge it into this branch, let an implementer solve conflicts, and run the checks again.
 2. If a commit that is not pushed yet has a `Co-Authored-By` line, remove the line.
-3. Push the branch and open the pull request, assigned to `assignee`, with title, labels and the line for each finished ticket as the tracker file says. The body also has: what changed, each acceptance criterion with how it was checked, decisions made without asking, the final review with its model and verdict, for a security boundary the security review or why it did not run, and open Medium and Low findings with a reason.
-4. Move the tickets to In review. Delete the run file, its diff files and the `security-*` files next to it.
+3. Push the branch and open the pull request by `${CLAUDE_PLUGIN_ROOT}/references/pull-request.md`, which gives it an assignee and labels, with the title and the line for each finished ticket as the tracker file says. The body also has: what changed, each acceptance criterion with how it was checked, decisions made without asking, the final review with its model and verdict, for a security boundary the security review or why it did not run, and open Medium and Low findings with a reason.
+4. Move the tickets to In review. Delete the run file, its diff files and `docs/superpowers/runs/security-*`.
 
 ### 11. Report
 

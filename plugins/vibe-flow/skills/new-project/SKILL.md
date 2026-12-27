@@ -32,7 +32,7 @@ Steps 1 to 4 are approved as `documents.md` defines it, which includes `none`.
 
 **Step 3.** If the brief and use cases have no screens, ask the owner to confirm, set `ui_design` to `none` as `documents.md` describes, commit it, and go on.
 
-**Step 6.** Offer to push `docs/planning` and open one pull request for all planning documents. Do it only on a yes, as `planning-branch.md` describes. Without a remote, say what the owner needs to set up. Step 7 can already run before the merge, but `/vibe-flow:start-ticket` cannot.
+**Step 6.** Offer to push `docs/planning` and open one pull request for all planning documents, naming its assignee and labels by `${CLAUDE_PLUGIN_ROOT}/references/pull-request.md`. Do it only on a yes, as `planning-branch.md` describes. Without a remote, say what the owner needs to set up. Step 7 can already run before the merge, but `/vibe-flow:start-ticket` cannot.
 
 If an earlier document changed after a later one was approved, name what may now be out of date and ask. Never rewrite it silently.
 
