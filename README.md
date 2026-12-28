@@ -17,7 +17,7 @@ You need:
 
 - **Git and a GitHub repository.** Pull requests are opened there.
 - **[GitHub CLI](https://cli.github.com)**, signed in with `gh auth login`.
-- **Python 3.9 or newer**, as `python3`. Two small parts of the plugin are Python scripts: one adds settings to your `CLAUDE.md` without touching your own text, the other blocks merging while a ticket is in progress. There are no packages to install, and your project can use any language.
+- **Python 3.9 or newer**, as `python3`. A few small parts of the plugin are Python scripts: they edit `CLAUDE.md` only as you approved, block merging while a ticket is in progress, and look through skills for `audit-skills`. There are no packages to install, and your project can use any language.
 - **[Node.js](https://nodejs.org)**, only for the security review of tickets and for full security audits.
 
 Then, in Claude Code:
@@ -78,6 +78,18 @@ Name a ticket to choose it, and add `auto` to be asked less: `/vibe-flow:start-t
 /vibe-flow:brainstorming-request add a copy button to the invoice page
 ```
 
+**Are my skills safe?** This reads the skills, commands and agents of the project, runs none of them, and sorts them: malicious, suspicious, could not be checked, powerful, nothing found. Without an argument it also reads your own in `~/.claude` and everything in your installed plugins. It does not read hooks and MCP servers in settings files. Later runs read only what changed.
+
+```text
+/vibe-flow:audit-skills project
+```
+
+**CLAUDE.md too long?** This moves detail to files that load only when needed and drops history. A second model checks that no rule was lost, and nothing is written before your yes.
+
+```text
+/vibe-flow:optimize-claude-md
+```
+
 ## Commands
 
 All start with `/vibe-flow:`.
@@ -95,6 +107,8 @@ All start with `/vibe-flow:`.
 | `start-ticket` | A reviewed pull request for a ticket |
 | `brainstorming-request` | Requirements agreed in the chat, then a reviewed pull request, without a ticket |
 | `add-adr` | One more technical decision |
+| `audit-skills` | A report on installed skills, sorted by risk |
+| `optimize-claude-md` | A smaller `CLAUDE.md` with the same rules |
 | `security-audit` | A security review with Cloudflare's skill, whenever you ask for one |
 
 ## Settings
