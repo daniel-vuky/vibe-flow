@@ -60,7 +60,7 @@ Create `<type>/<slug>` from the up-to-date default branch, then the run file. It
 
 Then steps 5 to 11 of `start-ticket`, with these differences:
 
-- Commits are `<type>(<area>): <what>`, without an ID. The spec and plan of a complex request are named `<slug>`.
+- Commits are `<type>(<area>): <what>`, without an ID. The plan of a complex request is named `<slug>`.
 - If the work turns out larger than agreed, stop and ask: a smaller part now, or tickets for all of it.
 - The pull request's title is like a commit's, and there is no closing line. Its body starts with the goal, the acceptance criteria and what is out of scope, since they are written down nowhere else. Say there when the use cases do not cover the new behaviour.
 - There is no ticket to move or comment on. When you have to stop, the run file and a message to the owner are enough; `/vibe-flow:brainstorming-request` on the same branch goes on.
