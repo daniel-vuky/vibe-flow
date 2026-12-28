@@ -26,7 +26,8 @@ The run file is `docs/superpowers/runs/<branch>.md`, one per branch and never co
 | Situation | Default | `auto` |
 |---|---|---|
 | An unclear requirement, or a simple and safe choice | Ask | Take your recommendation; list it in the pull request |
-| Against an ADR or the reviewed spec or plan, or a new ADR is needed | Ask | Ask |
+| Against an ADR or the reviewed spec or plan | Ask | Ask |
+| A new ADR is needed | Ask | Decide it by "In `auto`" in `/vibe-flow:add-adr`, which names what still goes to the owner |
 | Risk: losing data, weakening security, spending money, installing on the host, or changing something outside this repository other than this run's branch, pull request (with the kind label it needs, by `pull-request.md`) and tickets, and the moves of other tickets that the tracker file allows | Ask | Ask |
 | Something only the owner can do, such as signing in | Ask | Ask |
 
@@ -59,7 +60,7 @@ Use `${CLAUDE_PLUGIN_ROOT}/references/ticket-size.md`. Say in one line which siz
 
 ### 5. Ask
 
-What the table above says to ask, in one message. Decide the rest and write it in the run file. A new ADR goes through `/vibe-flow:add-adr` before anything is built on it.
+What the table above says to ask, in one message. Decide the rest and write it in the run file. A new ADR goes through `/vibe-flow:add-adr` before anything is built on it, also when the need for it shows up in a later step.
 
 ### 6. Plan, only for a complex ticket
 
@@ -87,7 +88,7 @@ Run the project's full check yourself and read the output. Go through every acce
 
 1. `git fetch`; if the default branch moved on, merge it into this branch, let an implementer solve conflicts, and run the checks again.
 2. If a commit that is not pushed yet has a `Co-Authored-By` line, remove the line.
-3. Push the branch and open the pull request by `${CLAUDE_PLUGIN_ROOT}/references/pull-request.md`, which gives it an assignee and labels, with the title and the line for each finished ticket as the tracker file says. The body also has: what changed, each acceptance criterion with how it was checked, decisions made without asking, the final review with its model and verdict, for a security boundary the security review or why it did not run, and open Medium and Low findings with a reason.
+3. Push the branch and open the pull request by `${CLAUDE_PLUGIN_ROOT}/references/pull-request.md`, which gives it an assignee and labels, with the title and the line for each finished ticket as the tracker file says. The body also has: what changed, each acceptance criterion with how it was checked, decisions made without asking (first each ADR accepted in `auto`, with its path, what it chose and what it ruled out), the final review with its model and verdict, for a security boundary the security review or why it did not run, and open Medium and Low findings with a reason.
 4. Move the tickets to In review. Delete the run file, its diff files and `docs/superpowers/runs/security-*`.
 
 ### 11. Report
