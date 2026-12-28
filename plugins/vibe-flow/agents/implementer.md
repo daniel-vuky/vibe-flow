@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Writes the code and tests for one task of a ticket. Started by /vibe-flow:start-ticket with a brief; not for general use.
+description: Writes the code and tests for one task of a ticket or quick request. Started by /vibe-flow:start-ticket or /vibe-flow:brainstorming-request with a brief; not for general use.
 model: opus
 tools: Read, Edit, Write, Bash, Grep, Glob, Skill
 ---

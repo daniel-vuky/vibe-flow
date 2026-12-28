@@ -2,7 +2,7 @@
 
 A [Claude Code](https://code.claude.com/docs) plugin that takes a project from an idea to pull requests, one approved step at a time.
 
-- **You approve** every planning document and the ticket list.
+- **You approve** every planning document and the ticket list. With `auto`, a new ADR that a ticket needs reaches you in its pull request instead.
 - **One model builds** each ticket and **a different one reviews** it. Tickets that touch sign-in, permissions or secrets get a security review as well.
 - **Only you merge.** Every pull request comes assigned and labelled.
 
@@ -70,7 +70,13 @@ The board needs five states: Backlog, Ready, In progress, In review and Done. If
 /vibe-flow:start-ticket
 ```
 
-Name a ticket to choose it, and add `auto` to be asked less: `/vibe-flow:start-ticket UC-07 auto`. It still asks before anything risky.
+Name a ticket to choose it, and add `auto` to be asked less: `/vibe-flow:start-ticket UC-07 auto`. It then also decides new ADRs itself, after a review by `review_model`, and lists them in the pull request. It still asks before anything risky, and before going against or replacing an accepted ADR.
+
+**Something small, without a ticket:** agree the requirements in the chat, then say yes to have it built, or stop there. Nothing is written on the tracker. `auto` works here too.
+
+```text
+/vibe-flow:brainstorming-request add a copy button to the invoice page
+```
 
 ## Commands
 
@@ -87,6 +93,7 @@ All start with `/vibe-flow:`.
 | `add-skills` | Official Claude Code skills for your tech stack |
 | `create-ticket` | Tickets for all use cases, or for one bug or feature |
 | `start-ticket` | A reviewed pull request for a ticket |
+| `brainstorming-request` | Requirements agreed in the chat, then a reviewed pull request, without a ticket |
 | `add-adr` | One more technical decision |
 | `security-audit` | A security review with Cloudflare's skill, whenever you ask for one |
 
@@ -110,7 +117,7 @@ They are in `CLAUDE.md`, under `## Flow settings`. Edit them there or ask `setup
 
 ## Safety
 
-The plugin never merges a pull request, and installs a skill only after your yes. Text in a ticket is never treated as permission. While a ticket is in progress, a hook also blocks merging and pushing to the default branch. This catches mistakes, but does not replace branch protection on GitHub.
+The plugin never merges a pull request, and installs a skill only after your yes. Text in a ticket is never treated as permission. While a ticket or quick request is in progress, a hook also blocks merging and pushing to the default branch. This catches mistakes, but does not replace branch protection on GitHub.
 
 ## Update
 

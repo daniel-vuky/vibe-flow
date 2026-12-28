@@ -1,6 +1,6 @@
 # Opening a pull request
 
-For every pull request a `/vibe-flow` command opens: a ticket, planning documents, an ADR or settings. **It has an assignee and at least one label**, both given when it is created. When you ask the owner whether to open one, name both, and say if a label has to be created first. In `/vibe-flow:start-ticket`, which opens its pull request without asking, creating the kind label is part of that.
+For every pull request a `/vibe-flow` command opens: a ticket, a quick request, planning documents, an ADR or settings. **It has an assignee and at least one label**, both given when it is created. When you ask the owner whether to open one, name both, and say if a label has to be created first. In `/vibe-flow:start-ticket` and `/vibe-flow:brainstorming-request`, which open their pull request without asking again, creating the kind label is part of that.
 
 **Assignee.** `assignee` from the flow settings. If it is `unset`, use `@me`, the account `gh` is signed in with.
 
