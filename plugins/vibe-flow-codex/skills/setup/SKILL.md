@@ -5,7 +5,7 @@ description: Add the shared working rules and the flow settings to this project'
 
 **First, on Codex:**
 
-- `<plugin>` below is the folder two levels above this file; Codex gives this file's full path with it. Check that `<plugin>/scripts/host.json` exists, and stop if it does not. Write the full path in every command and brief, never `<plugin>` itself. Work it out again when you continue a run: an update moves the plugin.
+- `<plugin>` below is the folder of this plugin, the one that holds `skills/`. Codex gives you the full path of this file, which is `<plugin>/skills/<name>/SKILL.md`. Check that `<plugin>/scripts/host.json` exists, and stop if it does not. Write the full path in every command and brief, never `<plugin>` itself. Work it out again when you continue a run: an update moves the plugin.
 - When a step names another command, such as `$vibe-flow:setup`, or a skill of this plugin, read `<plugin>/skills/<its name>/SKILL.md` in full and follow it.
 - Before you start an agent or need the owner's approval for a command, read `<plugin>/references/codex.md`.
 
@@ -28,7 +28,7 @@ From the repository's top folder, or the current folder when there is no reposit
 
 Then look for the documents that `$vibe-flow:new-project` would prepare, under any name and in any folder: a product brief or PRD, use cases or requirements, a UI design, and ADRs or design decisions (`.adr-dir` names their folder). Open each candidate far enough to know what it is.
 
-- **refused:** tell the owner the reason and what to fix, and stop. When the reason is that this project uses vibe-flow in another tool, explain that a project uses it in one tool only, because each has its own models and rules file, and that the planning documents, the tickets and the project's own rules stay as they are. Ask for all settings again, and never copy them from the other tool's file: it may hold values the owner keeps out of Git.
+- **refused:** tell the owner the reason and what to fix, and stop there. When the reason is that this project uses vibe-flow in another tool, also explain that a project uses it in one tool only, because each has its own models and rules file, and that the planning documents, the tickets and the project's own rules stay as they are. When setup runs again after the change, it asks for every setting anew. Never copy them from the other tool's file: it may hold values the owner keeps out of Git.
 - **Nothing to change**, and all settings have a value: show the settings, say how to change one, and stop, unless the owner already asked for a change or the project's own text clashes with the flow, by "Rules that clash" in step 2.
 
 ## 2. Ask

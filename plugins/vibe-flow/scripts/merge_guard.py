@@ -26,6 +26,7 @@ CURL_WRITES = re.compile(r"(?:^|\s)(?:-[a-zA-Z]*X|--request)[ =]?(?i:PUT|POST)|(
 # Always refused, in every folder: a command that runs it in vain knows that this hook is off.
 CHECK = re.compile(r"\btrue vibe-flow-guard-check\b")
 PROGRAMS = re.compile(r"git|gh|glab|curl")
+QUOTING = re.compile(r"[\\'\"\n]")  # what a shell drops from inside a word
 LONGEST_WITH_HEREDOCS = 50_000  # The search for heredocs gets slow on longer input.
 
 
@@ -42,6 +43,7 @@ def without_heredocs(line: str) -> str:
 
 
 def commands(line: str) -> List[List[str]]:
+    line = line.replace("\\\n", "")  # a command that goes on in the next line
     lexer = shlex.shlex(line.replace("\n", " ; "), posix=True, punctuation_chars=True)
     lexer.whitespace_split = True
     lexer.commenters = ""
@@ -143,7 +145,7 @@ def push_targets(args: List[str], branch: str) -> Optional[List[str]]:
 def reason(line: str, cwd: str) -> str:
     if CHECK.search(line):
         return "The merge guard of vibe-flow is on. This command is always refused; go on with the next step."
-    if not PROGRAMS.search(line):
+    if not PROGRAMS.search(QUOTING.sub("", line)):
         return ""
     branch = git(cwd, "symbolic-ref", "--short", "HEAD")
     top = git(cwd, "rev-parse", "--show-toplevel")

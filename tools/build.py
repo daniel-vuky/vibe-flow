@@ -17,6 +17,7 @@ ONLY = re.compile(r"^<!-- only: ([a-z]+) -->$")
 END_ONLY = "<!-- end only -->"
 NAMED = re.compile(r"\{\{(command|skill|agent):([a-z-]+)\}\}")
 VALUE = re.compile(r"\{\{([a-z_]+)\}\}")
+FOLDER = re.compile(r"plugins/[a-z0-9-]+")  # the build deletes what it did not write there
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 
@@ -69,6 +70,8 @@ class Host:
         self.core = root / "src" / "core"
         self.own = root / "src" / "hosts" / name / "files"
         self.settings = json.loads((root / "src" / "hosts" / name / "host.json").read_text(encoding="utf-8"))
+        if not FOLDER.fullmatch(self.settings["folder"]):
+            raise Stop(f"{name}: the folder '{self.settings['folder']}' is not one directly in plugins/")
         self.folder = root / self.settings["folder"]
         self.version = (root / "src" / "version").read_text(encoding="utf-8").strip()
         self.everything = set(files_in(self.core))
@@ -104,13 +107,17 @@ class Host:
             result[name] = read(path)
             if name.endswith(".md") and not name.startswith(VENDORED):
                 text = path.read_text(encoding="utf-8")
-                commands[name] = {m[2] for m in NAMED.finditer(for_tool(text, self.name, self.tools, name)) if m[1] != "agent"}
+                for kind, used in NAMED.findall(for_tool(text, self.name, self.tools, name)):
+                    commands.setdefault(name, set()).add(f"agents/{used}.md" if kind == "agent" else f"skills/{used}/SKILL.md")
                 text = self.with_frontmatter(self.render(text, name), name)
                 result[name] = File(text.encode(), result[name].executable)
         for name, path in files_in(self.own).items():
             if name in result:
                 raise Stop(f"{self.name}: {name} is in src/core too")
             result[name] = read(path)
+            if name.endswith(".md") and not name.startswith("templates/blocks/"):
+                command = re.escape(self.settings["names"]["command"]).replace(r"\{\}", "([a-z][a-z-]*)")
+                commands[name] = {f"skills/{used}/SKILL.md" for used in re.findall(command, path.read_text(encoding="utf-8"))}
         manifest = self.settings["manifest"]
         result[manifest] = File(result[manifest].content.replace(b"{{version}}", self.version.encode()), False)
         for name, content in self.settings.get("generated", {}).items():
@@ -123,9 +130,12 @@ class Host:
 
     def check(self, result: Dict[str, File], commands: Dict[str, set]) -> None:
         for name, used in commands.items():
-            for command in sorted(used - set(self.settings["missing"])):
-                if f"skills/{command}/SKILL.md" not in result:
-                    raise Stop(f"{self.name}: {name} names the command '{command}', which this plugin does not have")
+            for path in sorted(used - {f"skills/{command}/SKILL.md" for command in self.settings["missing"]}):
+                if path not in result:
+                    raise Stop(f"{self.name}: {name} names what is in {path}, which this plugin does not have")
+        for name in self.settings.get("forbidden_files", []):
+            if name in result:
+                raise Stop(f"{self.name}: {name} must not be in this plugin")
         elsewhere = {Path(name).name for name in self.everything} - {Path(name).name for name in result}
         for name, file in result.items():
             if not name.endswith(".md") or name.startswith((VENDORED, "templates/blocks/")):
@@ -134,7 +144,7 @@ class Host:
             for path in re.findall(re.escape(self.settings["values"]["root"]) + r"/([\w./-]+\.\w+)", text):
                 if path not in result:
                     raise Stop(f"{self.name}: {name} names {path}, which this plugin does not have")
-            for word in re.findall(r"`([\w-]+\.(?:md|py))`", text):
+            for word in re.findall(r"`(?:[\w.-]+/)*([\w-]+\.(?:md|py))`", text):
                 if word in elsewhere and word != "block.md":
                     raise Stop(f"{self.name}: {name} names {word}, which only another tool has")
             for allowed in self.settings["allowed"]:
@@ -145,6 +155,9 @@ class Host:
                     line = text[: found.start()].count("\n") + 1
                     raise Stop(f"{self.name}: {name}:{line} still has '{found[0]}'")
         blocks = [name for name in result if name.startswith("templates/blocks/")]
+        for name in blocks:
+            if not Path(name).stem.isdigit():
+                raise Stop(f"{self.name}: {name} has no number for a name")
         newest = max(blocks, key=lambda name: int(Path(name).stem))
         block = self.render((self.core / "templates" / "block.md").read_text(encoding="utf-8"), "templates/block.md")
         if result[newest].content.decode() != block:
@@ -155,6 +168,8 @@ def run(root: Path, check: bool) -> List[str]:
     """The files that differ from what is on disk. Writes them, unless it only checks."""
     tools = sorted(path.parent.name for path in (root / "src" / "hosts").glob("*/host.json"))
     hosts = [Host(root, tool, tools) for tool in tools]
+    if len({host.folder for host in hosts}) < len(hosts):
+        raise Stop("two tools have the same folder")
     wanted = {host.folder: host.files() for host in hosts}  # all of it first, so a mistake writes nothing
     differ = []
     for folder, files in wanted.items():

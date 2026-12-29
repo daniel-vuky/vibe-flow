@@ -29,7 +29,7 @@ Then look for the documents that `{{command:new-project}}` would prepare, under 
 <!-- only: claude -->
 - **refused:** tell the owner the reason and what to fix, and stop. When two {{rules_file}} files exist, ask which one to use. When the rules are kept in `CLAUDE.local.md`, run it again with `--local`.
 <!-- only: codex -->
-- **refused:** tell the owner the reason and what to fix, and stop. When the reason is that this project uses vibe-flow in another tool, explain that a project uses it in one tool only, because each has its own models and rules file, and that the planning documents, the tickets and the project's own rules stay as they are. Ask for all settings again, and never copy them from the other tool's file: it may hold values the owner keeps out of Git.
+- **refused:** tell the owner the reason and what to fix, and stop there. When the reason is that this project uses vibe-flow in another tool, also explain that a project uses it in one tool only, because each has its own models and rules file, and that the planning documents, the tickets and the project's own rules stay as they are. When setup runs again after the change, it asks for every setting anew. Never copy them from the other tool's file: it may hold values the owner keeps out of Git.
 <!-- end only -->
 - **Nothing to change**, and all settings have a value: show the settings, say how to change one, and stop, unless the owner already asked for a change or the project's own text clashes with the flow, by "Rules that clash" in step 2.
 

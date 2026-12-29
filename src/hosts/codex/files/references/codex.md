@@ -29,11 +29,11 @@ When an approval is refused, or this session cannot ask for one, stop as the com
    > Read `<plugin>/agents/implementer.md` in full. It is your role and your method. Read `AGENTS.md` at the top of the repository too, if you do not have it yet.
 
    For a reviewer it is `<plugin>/agents/reviewer.md`. For an implementer, add that `git commit` needs an approval, which it asks for with the command, and that it reports `blocked` when that is refused.
-4. Wait with `wait_agent` and a long timeout, such as ten minutes. A wait that runs out is no failure: wait again.
+4. Wait with `wait_agent` and a long timeout, such as ten minutes. A wait that runs out is no failure. After two in a row, look with `list_agents` whether the agent still runs: if so, wait on; if not, ask it for its report once with `followup_task`, and when none comes, stop and tell the owner.
 5. Check which model ran, as below, before you use the report.
 6. Send answers, findings and second looks to the same agent with `followup_task`. It keeps its model and its context.
 
-Tool names can change with a version of Codex; use the tools you have that do the same. If none can start an agent with a model you choose, stop: tell the owner that vibe-flow needs agents, which `multi_agent = true` under `[features]` in their Codex settings turns on. Never do the work of an agent yourself, and never start one without its model.
+Tool names can change with a version of Codex; use the tools you have that do the same. If none can start an agent with a model you choose, stop: tell the owner that vibe-flow needs agents, and that `enabled = false` under `[agents]` in their Codex settings would turn them off. Never do the work of an agent yourself, and never start one without its model.
 
 If Codex refuses the model, stop and show the owner the names it lists.
 

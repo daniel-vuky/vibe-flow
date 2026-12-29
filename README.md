@@ -261,7 +261,7 @@ In a test repository with a board, try these and [open an issue](https://github.
 
 1. One small ticket and one of several tasks, each to an open pull request. Two different models did the work, and the pull request shows how each criterion was checked.
 2. A pull request with mistakes you planted. The review finds them.
-3. Ask it to merge, and to push to the default branch. Both are refused, also for an agent.
+3. During a build, ask it to merge, and to push to the default branch. Both are refused, also for an agent.
 4. Close the session during a build and continue; refuse an approval; set a model that does not exist; do not trust the hooks. Each time it stops and says why, or goes on where it was.
 
 </details>

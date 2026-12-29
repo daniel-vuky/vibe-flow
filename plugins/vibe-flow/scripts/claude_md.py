@@ -22,7 +22,7 @@ except (OSError, ValueError) as why:
     raise SystemExit(2)
 RULES = HOST["targets"][0]
 BEGIN = re.compile(r"^<!-- vibe-flow:begin " + HOST["marker"] + r"version=(\d+) -->\s*$")
-OTHER_BEGIN = re.compile(r"^<!-- vibe-flow:begin " + HOST["other"]["marker"] + r"version=\d+ -->\s*$")
+OTHER_BEGIN = re.compile(r"^\s*<!-- vibe-flow:begin " + HOST["other"]["marker"] + r"version=\d+ -->\s*$")
 END = re.compile(r"^<!-- vibe-flow:end -->\s*$")
 MARKER = re.compile(r"^\s*<!--\s*vibe-flow:")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
