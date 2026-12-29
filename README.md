@@ -9,7 +9,7 @@
 <a href="#-where-it-works"><img src="https://img.shields.io/badge/works_with-GitHub_·_GitLab_·_Bitbucket-0d9488?style=for-the-badge" alt="Works with GitHub, GitLab and Bitbucket" /></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-d97706?style=for-the-badge" alt="MIT licence" /></a>
 
-**A [Claude Code](https://code.claude.com/docs) plugin that takes a project from an idea to reviewed pull requests, one approved step at a time.** There is also a version for [Codex](#-codex), which nobody has tried yet.
+**A [Claude Code](https://code.claude.com/docs) plugin that takes a project from an idea to reviewed pull requests, one approved step at a time.** There is also an early version for [Codex](#-codex), which has not built a ticket yet.
 
 [Quick start](#-quick-start) · [Commands](#-commands) · [How a ticket is built](#-how-a-ticket-is-built) · [Where it works](#-where-it-works) · [Configuration](#%EF%B8%8F-configuration) · [Codex](#-codex) · [Safety](#-safety-and-limits)
 
@@ -220,7 +220,9 @@ The last four are a file or folder in the repository, or `none` if the project d
 ## 🧪 Codex
 
 > [!WARNING]
-> **Untested.** This version is written from Codex's documentation and source (0.180.0). No ticket has been run with it yet. Try it in a test repository first.
+> **Early version: no ticket has been built with it yet.** It is written from Codex's documentation and source (0.180.0). Try it in a test repository first.
+
+Seen working so far, in the ChatGPT desktop app for Mac with Codex 0.180.0-alpha.5.1: the plugin updates from an older version and loads, `$vibe-flow:brainstorming-request` opens and finds its files, and it stops before building when the hooks are not trusted yet. Everything after that point still has to be tried.
 
 ```bash
 codex plugin marketplace add daniel-vuky/vibe-flow
@@ -229,6 +231,10 @@ codex plugin marketplace add daniel-vuky/vibe-flow
 ```bash
 codex plugin add vibe-flow@vibe-flow
 ```
+
+With only the desktop app, `codex` is not on your `PATH`. On a Mac it is `/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex`.
+
+If Codex already has a `vibe-flow` older than 1.0.0, that is the text for Claude Code. [Update it](#-updating-and-removing) first.
 
 Start a new session, then review and trust the two hooks of vibe-flow with `/hooks`, or under Settings > Hooks in the desktop app. Codex asks again after each update. One hook stops merges, the other notes which model each agent runs on. A build does not start without the first.
 
@@ -288,7 +294,7 @@ claude plugin marketplace update vibe-flow
 claude plugin update vibe-flow@vibe-flow
 ```
 
-On Codex, run `codex plugin marketplace upgrade vibe-flow` and `codex plugin add vibe-flow@vibe-flow`, trust the hooks again, then `$vibe-flow:setup update` in each project.
+Codex looks for a new version by itself when it starts. To update at once, run `codex plugin marketplace upgrade vibe-flow`, which also updates the installed plugin. Then trust the hooks again and run `$vibe-flow:setup update` in each project.
 
 Remove:
 
