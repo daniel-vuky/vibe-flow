@@ -17,7 +17,7 @@ Without a request: if the current branch has the run file of a quick request, go
 
 ## 1. Check
 
-Step 1 of `start-ticket`, without the tracker: `tracker`, `tracker_project` and `tracker_statuses` may be `unset`; do not ask for them.
+Step 1 of `start-ticket`, without the tracker but with the code host: `tracker`, `tracker_project` and `tracker_statuses` may be `unset`; do not ask for them.
 
 ## 2. Look
 
@@ -48,7 +48,7 @@ Show the requirements in the chat, in half a page or less:
 - **Acceptance criteria:** numbered, each one something that can be checked.
 - **Out of scope.**
 - **Assumed:** what you decided yourself.
-- **Size:** simple or complex with the reason, by `${CLAUDE_PLUGIN_ROOT}/references/ticket-size.md`, and whether it gets the security review.
+- **Size:** how many tasks, and the risky area it touches or none, by `${CLAUDE_PLUGIN_ROOT}/references/ticket-size.md`; and whether it gets the security review.
 
 Ask for a yes, and say what it starts: a branch, the work, a push and an open pull request. The owner can also change something, or stop here with only the requirements; then nothing is written anywhere. End the message there.
 
@@ -58,9 +58,9 @@ In `auto`, show the same and go on without waiting, unless a question is open.
 
 Create `<type>/<slug>` from the up-to-date default branch, then the run file. It says that this is a quick request, and holds the agreed requirements in full, in English: no ticket has them, so every brief and review gets them from here.
 
-Then steps 5 to 11 of `start-ticket`, with these differences:
+Then steps 5 to 11 of `start-ticket` and the parts after them, with these differences:
 
-- Commits are `<type>(<area>): <what>`, without an ID. The plan of a complex request is named `<slug>`.
+- Commits are `<type>(<area>): <what>`, without an ID. The plan, if there are several tasks, is named `<slug>`.
 - If the work turns out larger than agreed, stop and ask: a smaller part now, or tickets for all of it.
 - The pull request's title is like a commit's, and there is no closing line. Its body starts with the goal, the acceptance criteria and what is out of scope, since they are written down nowhere else. Say there when the use cases do not cover the new behaviour.
 - There is no ticket to move or comment on. When you have to stop, the run file and a message to the owner are enough; `/vibe-flow:brainstorming-request` on the same branch goes on.

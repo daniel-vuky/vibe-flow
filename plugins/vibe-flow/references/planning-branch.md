@@ -3,7 +3,7 @@
 Every planning step reads and commits on `docs/planning`, so that one pull request brings all of it to the default branch. Do this before reading any planning document.
 
 1. **Is there one?** Look for `docs/planning` locally and on `origin`. If there is none, read from where you are; the branch is created from the up-to-date default branch when the first document is approved.
-2. **Is it finished?** It is merged when it has no commits that the default branch lacks, or when its newest pull request is merged at the branch's last commit. A squash merge shows only the second way: `gh pr list --head docs/planning --state merged --json headRefOid,url`.
+2. **Is it finished?** It is merged when it has no commits that the default branch lacks, or when its newest pull request is merged at the branch's last commit. A squash merge shows only the second way: "Find by branch" in the file of the code host, which `pull-request.md` in this folder names.
    - Finished: go to the up-to-date default branch, tell the owner, and offer to delete the old branch, locally and on `origin`: after a squash merge a new one of the same name could not be pushed over it. New planning work starts a new one.
    - Not finished: switch to it. The documents on the default branch may be older.
 3. If uncommitted changes prevent a switch, stop and ask. Never stash.
