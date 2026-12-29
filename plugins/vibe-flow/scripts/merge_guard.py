@@ -14,14 +14,16 @@ from typing import List, Optional
 
 GIT_OPTIONS_WITH_VALUE = {"-C", "-c", "--git-dir", "--work-tree", "--namespace"}
 PUSH_OPTIONS_WITH_VALUE = {"-o", "--push-option", "--repo", "--receive-pack", "--exec"}
-WRAPPERS = {"env", "command", "exec", "time", "then", "do", "else", "{", "!", "sudo", "nohup", "nice", "timeout", "xargs"}
+WRAPPERS = {"env", "command", "exec", "time", "if", "elif", "while", "until", "then", "do", "else", "{", "!", "sudo", "nohup", "nice", "timeout", "xargs"}
 SHELLS = {"bash", "sh", "zsh"}
 HEREDOC = re.compile(r"^(?P<before>[^\n]*?)<<-?[ \t]*(['\"]?)(?P<end>\w+)\2(?P<after>[^\n]*)\n.*?^[ \t]*(?P=end)[ \t]*$", re.M | re.S)
 # Pull requests on GitHub, merge requests on GitLab, pull requests on Bitbucket, branches on GitHub.
 MERGE_PATH = re.compile(r"/(?:pulls|merge_requests|pullrequests)/[^/\s]+/merge/?(?:\?|$)|/merges/?$")
 MERGE_MUTATION = re.compile(r"mergePullRequest|enablePullRequestAutoMerge|enqueuePullRequest|mergeBranch|mergeRequestAccept|mergeRequestSetAutoMerge")
 MERGE_PUSH_OPTION = re.compile(r"merge_request\.(?:merge_when_pipeline_succeeds|auto_merge)")
-WRITES = re.compile(r"(?:^|\s)(?:-X|--method|--request)[ =]?(?:PUT|POST)|(?:^|\s)(?:-f|-F|-d|--(?:raw-)?field|--input|--json|--form|--data)", re.I)
+WRITES = re.compile(r"(?:^|\s)(?:-X|--method)[ =]?(?i:PUT|POST)|(?:^|\s)(?:-f|-F|--(?:raw-)?field|--input)")
+CURL_WRITES = re.compile(r"(?:^|\s)(?:-[a-zA-Z]*X|--request)[ =]?(?i:PUT|POST)|(?:^|\s)(?:-[a-zA-Z]*[dF]\b|--json|--form|--data)")
+LONGEST_WITH_HEREDOCS = 50_000  # The search for heredocs gets slow on longer input.
 
 
 def git(cwd: str, *args: str) -> str:
@@ -31,6 +33,8 @@ def git(cwd: str, *args: str) -> str:
 
 def without_heredocs(line: str) -> str:
     """The text of a heredoc is no command, unless a shell reads it."""
+    if len(line) > LONGEST_WITH_HEREDOCS:
+        return line
     return HEREDOC.sub(lambda m: m[0] if SHELLS & set(re.split(r"[\s/;|&]+", m["before"] + m["after"])) else m["before"] + m["after"], line)
 
 
@@ -41,14 +45,14 @@ def commands(line: str) -> List[List[str]]:
     try:
         parsed = list(lexer)
     except ValueError:  # an apostrophe in a comment or heredoc
-        parsed = re.findall(r"[();<>|&\n]+|[^\s();<>|&]+", line)
+        parsed = [word.strip("'\"") or word for word in re.findall(r"[();<>|&\n]+|[^\s();<>|&]+", line)]
     result: List[List[str]] = [[]]
     for word in parsed:
         if re.fullmatch(r"[();<>|&\n]+", word):
             result.append([])
         else:
             result[-1].append(word)
-    result = [words[: next((i for i, word in enumerate(words) if word.startswith("#")), None)] for words in result]
+    result = [words[: next((i for i, word in enumerate(words) if re.fullmatch(r"#\S*", word)), None)] for words in result]
     for words in list(result):
         for i, word in enumerate(words[1:-1], 1):
             if re.fullmatch(r"-[a-z]*c", word) and words[i - 1].split("/")[-1] in SHELLS:
@@ -69,11 +73,11 @@ def after_program(words: List[str], name: str) -> Optional[List[str]]:
     return None
 
 
-def calls_merge(args: List[str]) -> bool:
+def calls_merge(args: List[str], writes: "re.Pattern[str]" = WRITES) -> bool:
     """A call to the API of a code host that merges."""
     if any(MERGE_MUTATION.search(word) for word in args):
         return True
-    return bool(WRITES.search(" ".join(args))) and any(MERGE_PATH.search(word) for word in args)
+    return bool(writes.search(" ".join(args))) and any(MERGE_PATH.search(word) for word in args)
 
 
 def merges(args: List[str]) -> bool:
@@ -146,7 +150,7 @@ def reason(line: str, cwd: str) -> str:
     for words in commands(without_heredocs(line)):
         clients = [after_program(words, name) for name in ("gh", "glab")]
         curl = after_program(words, "curl")
-        if any(args is not None and merges(args) for args in clients) or (curl is not None and calls_merge(curl)):
+        if any(args is not None and merges(args) for args in clients) or (curl is not None and calls_merge(curl, CURL_WRITES)):
             return "vibe-flow never merges: the owner merges the pull request."
         args = after_program(words, "git")
         if args is None:

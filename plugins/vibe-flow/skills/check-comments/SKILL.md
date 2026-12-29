@@ -83,7 +83,7 @@ When a change, or a fix from its review, turns out differently from what the own
 
 ## 6. Reply
 
-Post the approved replies, each in its own thread; a comment without a thread gets one on the pull request that names it, with its link. Each ends with a mark on a line of its own, by which a later run knows it: `<!-- vibe-flow:reply -->`, which GitHub and GitLab do not show, and `(vibe-flow)` on Bitbucket. Tell the owner about the mark in step 4. When a reply says that something was changed, post it only after the push, and add the commit. Change no other word. Read back once that they are there.
+Post the approved replies, each in its own thread; a comment without a thread gets one on the pull request that names it, with its link. Each ends with a mark on a line of its own, by which a later run knows it: `<!-- vibe-flow:reply -->`, which GitHub and GitLab do not show, and `(vibe-flow)` on Bitbucket. Tell the owner about the mark in step 4. When a reply says that something was changed, post it only after the push, and add the commit. Change no other word. Read back once that they are there. In a run you resumed, first read the threads again and skip each comment that already has a reply with the mark.
 
 ## 7. Report
 
