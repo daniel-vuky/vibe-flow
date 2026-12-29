@@ -1,6 +1,6 @@
 # Running on Codex
 
-For every command of this plugin that starts an agent, or runs commands that need an approval. **No ticket has been run with this plugin on Codex yet.** So never guess: when something here is not as described, stop, and tell the owner what you expected and what you found.
+For every command of this plugin that starts an agent, or runs commands that need an approval. Never guess: when something here is not as described, stop, and tell the owner what you expected and what you found.
 
 ## Is the merge guard on?
 
