@@ -1,0 +1,12 @@
+{
+  "name": "vibe-flow",
+  "interface": { "displayName": "vibe-flow" },
+  "plugins": [
+    {
+      "name": "vibe-flow",
+      "source": { "source": "local", "path": "./plugins/vibe-flow-codex" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "vibe-flow",
+  "version": "{{version}}",
+  "description": "From an idea to reviewed pull requests: brief, use cases, UI design, ADRs, tickets, and one command to work a ticket. Written from Codex's documentation and source; no ticket has been run with it on Codex yet.",
+  "author": {
+    "name": "Daniel Vu"
+  },
+  "homepage": "https://github.com/daniel-vuky/vibe-flow",
+  "repository": "https://github.com/daniel-vuky/vibe-flow",
+  "license": "MIT",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "vibe-flow (untested on Codex)",
+    "shortDescription": "From an idea to reviewed pull requests, one approved step at a time",
+    "developerName": "Daniel Vu",
+    "category": "Developer Tools"
+  }
+}

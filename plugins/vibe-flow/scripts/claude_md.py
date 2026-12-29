@@ -1,5 +1,6 @@
 """Works out what setup would change in a project. Reads only; claude_md_apply.py writes.
 
+What differs between the tools this plugin is made for is in host.json, which the build writes.
 Python 3.9, standard library only: this runs on the owner's machine.
 """
 
@@ -14,7 +15,14 @@ from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
 BLOCKS = Path(__file__).resolve().parent.parent / "templates" / "blocks"
-BEGIN = re.compile(r"^<!-- vibe-flow:begin version=(\d+) -->\s*$")
+try:
+    HOST = json.loads((Path(__file__).resolve().parent / "host.json").read_text(encoding="utf-8"))
+except (OSError, ValueError) as why:
+    print(f"refused: this plugin is not complete: {why}. Install it again.")
+    raise SystemExit(2)
+RULES = HOST["targets"][0]
+BEGIN = re.compile(r"^<!-- vibe-flow:begin " + HOST["marker"] + r"version=(\d+) -->\s*$")
+OTHER_BEGIN = re.compile(r"^\s*<!-- vibe-flow:begin " + HOST["other"]["marker"] + r"version=\d+ -->\s*$")
 END = re.compile(r"^<!-- vibe-flow:end -->\s*$")
 MARKER = re.compile(r"^\s*<!--\s*vibe-flow:")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
@@ -37,8 +45,8 @@ PROJECT_SECTIONS = """
 <!-- A few lines, and links to the ADRs. -->"""
 DEFAULTS = [
     ("chat_language", "Vietnamese"),
-    ("code_model", "opus"),
-    ("review_model", "fable"),
+    ("code_model", HOST["code_model"]),
+    ("review_model", HOST["review_model"]),
     ("tracker", UNSET),
     ("tracker_project", UNSET),
     ("tracker_statuses", "Backlog, Ready, In progress, In review, Done"),
@@ -101,7 +109,7 @@ def latest() -> int:
 
 def render_block() -> str:
     version = latest()
-    return f"<!-- vibe-flow:begin version={version} -->\n{released(version)}\n<!-- vibe-flow:end -->"
+    return f"<!-- vibe-flow:begin {HOST['marker']}version={version} -->\n{released(version)}\n<!-- vibe-flow:end -->"
 
 
 def outside_fences(lines: List[str]) -> List[bool]:
@@ -240,7 +248,7 @@ def add_overrides(lines: List[str], text: str) -> List[str]:
 def new_file(name: str, imports: bool) -> List[str]:
     text = f"# {name}\n\n"
     if imports:
-        text += "@AGENTS.md\n\n"
+        text += f"@{HOST['imports']}\n\n"
     return (text + render_block() + PROJECT_SECTIONS).split("\n")
 
 
@@ -257,20 +265,34 @@ def inside(root: Path, path: Path) -> Path:
 
 
 def find_target(root: Path, local: bool, chosen: Optional[str]) -> Path:
+    names = HOST["targets"]
     if local:
-        path = root / "CLAUDE.local.md"
+        path = root / HOST["local_file"]
     elif chosen:
         path = root / chosen
-        if chosen not in ("CLAUDE.md", ".claude/CLAUDE.md"):
-            raise Refused("--target is CLAUDE.md or .claude/CLAUDE.md.")
+        if chosen not in names:
+            raise Refused(f"--target is {' or '.join(names)}.")
     else:
-        both = [p for p in (root / "CLAUDE.md", root / ".claude" / "CLAUDE.md") if p.exists() or p.is_symlink()]
+        both = [root / name for name in names if (root / name).exists() or (root / name).is_symlink()]
         if len(both) == 2:
-            raise Refused("Both CLAUDE.md and .claude/CLAUDE.md exist. Ask which one to use, then pass it as --target.")
-        path = both[0] if both else root / "CLAUDE.md"
+            raise Refused(f"Both {' and '.join(names)} exist. Ask which one to use, then pass it as --target.")
+        path = both[0] if both else root / names[0]
     if path.is_symlink() and not path.exists():
         raise Refused(f"{path.name} is a link to a file that does not exist.")
     return inside(root, path)
+
+
+def refuse_other_tool(root: Path, target: Path) -> None:
+    """Rules for two tools in one project would send each of them after the models of the other."""
+    for path in [root / name for name in HOST["other"]["files"]] + [target]:
+        if not path.is_file():
+            continue
+        lines = path.read_text("utf-8", "replace").splitlines()
+        if any(plain and OTHER_BEGIN.match(line) for plain, line in zip(outside_fences(lines), lines)):
+            raise Refused(
+                f"{path.relative_to(root)} has the vibe-flow rules for {HOST['other']['tool']}, and a project uses vibe-flow in one tool."
+                f" To change over to {HOST['tool']}: finish open runs, remove that block and '{SETTINGS_HEADING}' from the file, and run setup again."
+            )
 
 
 def ignore_change(path: Path, entries: List[str]) -> Optional[Change]:
@@ -306,18 +328,22 @@ def attribution_change(path: Path, notes: List[str]) -> Optional[Change]:
 def make_plan(args: argparse.Namespace) -> Plan:
     root = Path(args.root).resolve()
     target = find_target(root, args.local, args.target)
+    for name in HOST["hidden_by"]:
+        if (root / name).exists():
+            raise Refused(f"{name} makes {HOST['tool']} ignore {RULES}, so the rules would have no effect. Ask the owner to merge the two first.")
+    refuse_other_tool(root, target)
     info_exclude = None
     if args.local:
         info_exclude = rev_parse(root, "--git-path", "info/exclude")
         top = rev_parse(root, "--show-toplevel")
         if info_exclude is None or top is None:
-            raise Refused("CLAUDE.local.md is kept out of Git through .git/info/exclude, and this is not a repository.")
+            raise Refused(f"{HOST['local_file']} is kept out of Git through .git/info/exclude, and this is not a repository.")
         if top.resolve() != root:
             raise Refused(f"With --local, run this from the repository's top folder: {top}.")
-    else:
-        local = root / "CLAUDE.local.md"
+    elif HOST["local_file"]:
+        local = root / HOST["local_file"]
         if local.is_file() and any(BEGIN.match(x) for x in local.read_text("utf-8", "replace").splitlines()):
-            raise Refused("This project keeps the rules in CLAUDE.local.md. Run again with --local.")
+            raise Refused(f"This project keeps the rules in {local.name}. Run again with --local.")
 
     notes: List[str] = []
     old = target.read_bytes() if target.exists() else None
@@ -350,10 +376,10 @@ def make_plan(args: argparse.Namespace) -> Plan:
             wanted[key] = document_path(root, key, wanted[key], documents[key])
 
     hand_edits = ""
-    has_agents = (root / "AGENTS.md").exists() and not (args.local and (root / "CLAUDE.md").exists())
+    imports = bool(HOST["imports"]) and (root / HOST["imports"]).exists() and not (args.local and (root / RULES).exists())
     if not lines:
         state = "new"
-        lines = new_file(args.name or root.name, has_agents)
+        lines = new_file(args.name or root.name, imports)
     else:
         block = find_block(lines)
         if block is None:
@@ -385,10 +411,12 @@ def make_plan(args: argparse.Namespace) -> Plan:
     plan = Plan(state, target, [], notes, hand_edits)
     if new != old:
         plan.changes.append(Change(target, old, new))
+    if HOST["size_limit"] and len(new) > HOST["size_limit"]:
+        notes.append(f"{target.name} would have {len(new)} bytes. {HOST['tool']} reads only the first {HOST['size_limit']} of all such files together, so rules at the end are lost.")
 
     if args.local:
         assert info_exclude is not None
-        entries = ["/CLAUDE.local.md", "/docs/superpowers/"]
+        entries = [f"/{HOST['local_file']}", "/docs/superpowers/"]
         if args.attribution_off:
             entries.append("/.claude/settings.local.json")
         extra = ignore_change(info_exclude.resolve(), entries)
@@ -407,14 +435,18 @@ def make_plan(args: argparse.Namespace) -> Plan:
 def parser(description: str) -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=description)
     p.add_argument("--root", default=".", help="the project's top folder")
-    p.add_argument("--name", help="title of a new CLAUDE.md")
-    p.add_argument("--target", help="CLAUDE.md or .claude/CLAUDE.md, when both exist")
-    p.add_argument("--local", action="store_true", help="use CLAUDE.local.md and change no tracked file")
+    p.add_argument("--name", help=f"title of a new {RULES}")
+    p.set_defaults(target=None, local=False, attribution_off=False)
+    if len(HOST["targets"]) > 1:
+        p.add_argument("--target", help=f"{' or '.join(HOST['targets'])}, when both exist")
+    if HOST["local_file"]:
+        p.add_argument("--local", action="store_true", help=f"use {HOST['local_file']} and change no tracked file")
     p.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="fill in a setting that has no value")
     p.add_argument("--change", action="append", default=[], metavar="KEY=VALUE", help="replace the value a setting has")
     p.add_argument("--replace-edited", action="store_true", help="the owner decided what happens to the hand edits")
     p.add_argument("--overrides", metavar="FILE", help="text to add under Project overrides")
-    p.add_argument("--attribution-off", action="store_true", help="turn off commit and pull request attribution")
+    if HOST["attribution"]:
+        p.add_argument("--attribution-off", action="store_true", help="turn off commit and pull request attribution")
     return p
 
 
