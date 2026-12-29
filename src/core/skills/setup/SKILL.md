@@ -78,7 +78,7 @@ Only after a clear yes, and in this order:
 5. If files under `docs/superpowers/` are tracked, leave them and say so.
 6. In a new file, offer to fill in Commands and Architecture later, when they are known. Do not invent them.
 <!-- only: codex -->
-7. Tell the owner once: commits, pushes, `gh` and Docker will ask for approval, and they can allow for good the commands they trust; and `/hooks` in the CLI, or Settings > Hooks in the desktop app, is where they review and trust the two hooks of vibe-flow, now and after each update. Building a ticket does not start without them. This plugin has not been tried on Codex yet, so a first ticket should be a small one.
+7. Tell the owner once: commits, pushes, `gh` and Docker will ask for approval, and they can allow for good the commands they trust; and `/hooks` in the CLI, or Settings > Hooks in the desktop app, is where they review and trust the two hooks of vibe-flow, now and after each update. Building a ticket does not start without them.
 <!-- end only -->
 
 If `{{command:new-project}}` started this step, continue with its instructions. Otherwise say what comes next: `{{command:new-project}}` for a new project, `{{command:start-ticket}}` for one that has tickets. If the commit is on `docs/planning`, that branch has to be merged first: offer to push it and open the pull request by `{{root}}/references/pull-request.md`; never merge.
