@@ -22,13 +22,13 @@ Do steps 1 to 5 without stopping: take your recommendation in step 2, and in ste
 
 Ask the owner after all, as steps 2 and 5 describe, when:
 
-- it changes or supersedes an accepted ADR, or goes against something the owner decided;
+- it changes or supersedes an accepted ADR, or goes against something the owner decided (a correction by "Correct one before the merge" is not such a change);
 - the option you recommend falls under Risk in the table of `/vibe-flow:start-ticket`: losing data, weakening security, spending money, and the rest of that row;
 - a review finding you cannot refute would change which option is chosen, or the review loop says to ask.
 
 ## 1. Look
 
-Find the existing ADRs and read those for the same area. If one already decides this, say so and stop. If the new decision changes an accepted ADR, it becomes a new ADR that supersedes the old one. Read the code and documents the decision touches, and check facts about products, limits and prices at their official source.
+Find the existing ADRs and read those for the same area. If one already decides this, say so and stop. If the new decision changes an accepted ADR, it becomes a new ADR that supersedes the old one. The one exception is an ADR of this branch that the build shows to be wrong: "Correct one before the merge" below. Read the code and documents the decision touches, and check facts about products, limits and prices at their official source. When the choice between options hangs on a fact that nobody has written down, find it out with a command that looks at what exists. Write no code for it, and do not build the solution, or part of it, to prove an ADR.
 
 Is it worth an ADR? Yes, when later work depends on it and changing it would cost real effort. Otherwise say so and suggest where it belongs instead.
 
@@ -37,6 +37,13 @@ Is it worth an ADR? Yes, when later work depends on it and changing it would cos
 Unless the owner has already decided, show two or three real options in one message: what each means here, what it costs, what it rules out, and your recommendation with its reason. End the message there and wait.
 
 ## 3. Write
+
+Write it yourself. An ADR holds what stays true however the code is written:
+
+- what was chosen among the options, by whom, and what is given up;
+- what must hold afterwards, each as a "must" that a test can fail, with one example.
+
+It has no procedure, algorithm, list of outputs, or limit that was found by running. Those belong to the code and its tests, where they can be corrected.
 
 `NNNN-<slug>.md`, with the next free number:
 
@@ -69,6 +76,17 @@ A finding that would change what the owner decided goes back to the owner.
 
 Summarise the ADR and what the review changed. Ask the owner to approve it, and say that a yes also commits it and on which branch: the current branch during `/vibe-flow:start-ticket` or `/vibe-flow:brainstorming-request`, `docs/planning` while that branch is open, else `docs/adr-NNNN` from the default branch. End the message there.
 
-Only a clear yes is approval. Then set `Status` to `Accepted`, set the old ADR's status to `Superseded by NNNN` if there is one, and commit only these files: `docs(adr): NNNN <decision>`. An accepted ADR is never edited again, except its Status line.
+Only a clear yes is approval. Then set `Status` to `Accepted`, set the old ADR's status to `Superseded by NNNN` if there is one, and commit only these files: `docs(adr): NNNN <decision>`. It is settled now, and code may be built on it. Once it is on the default branch it is never edited again, except its Status line.
 
 Go back to the command that needed the decision, if there is one. On a branch of its own, offer to push it and open a pull request by `${CLAUDE_PLUGIN_ROOT}/references/pull-request.md`; never merge.
+
+## Correct one before the merge
+
+Only for an ADR that is not on the default branch yet: `git cat-file -e origin/<default branch>:<path>` fails after a `git fetch`. When the build shows that a sentence in it is wrong:
+
+1. Stop the code that depends on that sentence, and set the status back to `Proposed`.
+2. Correct the ADR in place. If what the owner chose, or a loss or cost they accepted, changes with it, ask the owner first, also in `auto`. The same goes when an ADR accepted in `auto` would now choose another option.
+3. Have the reviewer check the changed lines, as a second look by `${CLAUDE_PLUGIN_ROOT}/references/review-loop.md`.
+4. Set it to `Accepted` again, commit it as `docs(adr): correct NNNN <what>`, and go on with the code. The pull request lists the correction.
+
+This part replaces the line "An accepted ADR is never edited" in an older vibe-flow block of CLAUDE.md. A project rule outside the block that says accepted ADRs are never edited still wins: then it takes a new ADR.

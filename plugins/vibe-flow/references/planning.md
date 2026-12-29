@@ -1,22 +1,25 @@
-# Writing the plan of a complex ticket
+# Writing the plan of a ticket with several tasks
 
-For the subagent that `/vibe-flow:start-ticket` or `/vibe-flow:brainstorming-request` starts on `code_model`. You get the ticket, the owner's answers, the use case, the ADRs and `ticket-size.md`, which lists the risky areas. You cannot ask the owner: return open questions instead of guessing.
+You, the lead, write it. It is what a tech lead hands to senior developers: what each one builds, and what they have agreed between them. How the code works inside, and its tests, are theirs to decide.
 
-The plan is `docs/superpowers/plans/<ticket-id>-<slug>.md`. It is the only document you write. It holds what the implementer cannot find in the ticket, the use case or an ADR, in these parts and this order:
+**Its purpose is that the tasks do not get in each other's way.** Something belongs in it when two tasks, or the person who splits the work, have to know it. It is information, as long as the work needs, and never trial code.
 
-1. **Goal.** One sentence, the ticket and use case, and the ADR sections that bind this work, each cited like `ADR 0038 §3`, or by its heading when it has no number, with its path once. Whoever reads the plan opens the ADR: its text, the project's rules and the steps of this process stay where they are, and the plan only points to them. Then what is out of scope.
-2. **Decided here.** Each choice that the ticket, the use cases, the ADRs and the owner leave open, with its reason. When you read an ADR section in a way that its words do not plainly say, return that as an open question.
-3. **Behaviour and failures.** Only for behaviour that no ADR or use case describes: what will be true, and what happens when things go wrong.
-4. **Tasks.** A task is the smallest piece that has its own tests and leaves the project working. Put setup and documentation in the task that needs them. Each task names:
-   - the files to read and to change, exact signatures and values, and the ADR sections it builds;
-   - the tests by name, with what they assert;
-   - the command that proves it done;
-   - the risky area it touches, or `none`.
+The plan is `docs/superpowers/plans/<ticket-id>-<slug>.md`, with these parts:
 
-   Write out code only where an algorithm or exact text cannot be derived from the signature and the tests.
-5. **Between tasks.** One table: each name a task makes and a later one uses, its exact signature, and both task numbers. Test helpers and call order count too.
-6. **Acceptance criteria.** One table: each criterion, and each test an ADR asks for, with its task and test.
+1. **Goal.** One sentence, the ticket and use case, and the ADR sections that bind this work, each by path and section, not copied. Then the approach, what must not change and what is out of scope.
+2. **Decided here.** Each choice about the split or the contract that the ticket, the use cases, the ADRs and the owner leave open, with its reason. A choice about behaviour is settled in step 5 of `start-ticket`, by its table "When to ask", and stands in the run file. How to read an ADR whose words do not plainly say it is always a question for the owner.
+3. **Tasks.** In order. Each one: its goal, the acceptance criteria it covers, the files it owns, where to start reading, the tasks it needs first, and the risky area it touches, or `none`.
+4. **Between tasks.** One table of everything one task makes and another uses, with who makes it and who uses it:
+   - an API, function, type, event or setting: its name, what goes in, what comes out, its errors, and whether it is sync or async;
+   - what is stored, such as a table, a file or a key: its name and shape, and who writes, checks and clears it;
+   - test helpers, and the packages that have to reach them;
+   - tests that exist already and tie shared things together, such as one that compares two lists.
+5. **Acceptance criteria.** One table: each criterion, and each check an ADR asks for, with its task.
 
-## Before returning
+Such a row in part 4: `reserveStock(items) -> reservationId`, error `OutOfStock`, sync, made by task 1, used by tasks 2 and 3.
 
-Check that every row of the last table is filled, that names match across tasks, that a test helper can be used from every package that needs it, and that no line says something like "handle edge cases" without saying which. Check each claim about existing code against the code.
+**Not in a plan:** the body of a function, an algorithm, a list of expected outputs, the text of a test, or the result of a trial run. Do not write or run any part of the solution while you plan. What only running can show is shown by the real code and its tests. Reading the code, to see that a name or a caller exists, is part of planning.
+
+It is done when each row of both tables has one task that makes it, and every task can be built without asking what another one does.
+
+**Keep it true.** When a task reports a name or a contract that differs, change the table before the next brief, by step 7 of `start-ticket`. Correct the lines that are wrong; never write the plan anew because of a finding about code.

@@ -14,6 +14,20 @@
           },
           {
             "type": "command",
+            "if": "Bash(glab *)",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/merge_guard.py"],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "if": "Bash(curl *)",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/merge_guard.py"],
+            "timeout": 10
+          },
+          {
+            "type": "command",
             "if": "Bash(git *)",
             "command": "python3",
             "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/merge_guard.py"],

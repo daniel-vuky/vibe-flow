@@ -1,6 +1,6 @@
 # GitHub as the tracker
 
-`tracker_project` is `<owner>/<number>` of a GitHub Project. Tickets are issues in the repository of `origin`. Below, `$N` and `$OWNER` are those two parts.
+`tracker_project` is `<owner>/<number>` of a GitHub Project. Tickets are issues in the repository of `origin`, which has to be on GitHub. Below, `$N` and `$OWNER` are those two parts.
 
 **The owner connects GitHub, never you.** You only check. Do not run `gh auth login`, `gh auth refresh` or `gh auth setup-git`, do not ask for a token, and do not create a project or repository unless the owner asked for that one.
 

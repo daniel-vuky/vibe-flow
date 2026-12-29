@@ -43,7 +43,7 @@ Look up every ID on the tracker, and in a project that had tickets before, also 
 
 ## 3. Get one yes for all
 
-Show one table: ID, title, issue type if the tracker has them, labels, blocked by, size (simple or complex, by `${CLAUDE_PLUGIN_ROOT}/references/ticket-size.md`), first state, new or existing. Below it, the full text of one ticket as an example, the project they go to, and choices you made. For a single ticket, show it in full. Ask any open question in the same message, with options a/b/c and a recommendation.
+Show one table: ID, title, issue type if the tracker has them, labels, blocked by, first state, new or existing. Below it, the full text of one ticket as an example, the project they go to, and choices you made. For a single ticket, show it in full. Ask any open question in the same message, with options a/b/c and a recommendation.
 
 Say how many tickets a yes creates and where. End the message there. Creating nothing before a clear yes also holds for labels.
 

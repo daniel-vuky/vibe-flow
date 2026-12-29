@@ -1,21 +1,26 @@
-# Simple or complex
+# Size of a ticket
 
-A ticket is **complex** when it touches a **risky area**:
+Two questions, answered apart. The number of tasks decides whether there is a plan. The risk decides how much is reviewed.
+
+**How many tasks?** A task is a piece that one implementer can build with its own tests, and that leaves the project working. Most tickets are one task. Split when parts can be built apart, or when the whole is more than one agent can hold. A rule that changes the same functions everywhere is one task, however hard it is.
+
+**Does it touch a risky area?** In doubt, it does.
 
 - sign-in, permissions, secrets or another security boundary;
 - a data migration or deletion;
 - concurrency or background jobs;
 - a public API, or a contract with another system;
-- deployment or infrastructure.
+- deployment or infrastructure;
+- an area the project's own CLAUDE.md names as sensitive.
 
-It is also complex when it needs a new ADR, or changes several areas of the code at once.
+| | When |
+|---|---|
+| Plan | Several tasks: written by you, by `planning.md`. One task: none |
+| Plan review | Several tasks: once, before any code |
+| Task review | A task whose finished diff touches a risky area and that makes something a later task uses. It ends before that later task starts |
+| Branch review | Always, once |
+| Security review | The first risky area applies: `security-review.md`, at the same time as the branch review |
 
-Otherwise it is **simple**. In doubt, it is complex. A simple ticket that turns out to be complex is complex from then on: write that in the run file and the final report, and have a plan written for what is left.
+A ticket that turns out to be larger or riskier than it looked gets what the table says from then on. Write that in the run file and the final report.
 
-| | Simple | Complex |
-|---|---|---|
-| Plan | None | Written by `code_model`, by `planning.md` |
-| Plan review | None | Once, before any code. Left out only when all of this holds: at most 3 tasks, none touches a risky area, and "Decided here" has only names, texts and tests |
-| Task review | None | Only for a task whose finished diff touches a risky area and that makes something a later task uses, by the table "Between tasks". It comes before that later task |
-| Branch review | Once | Once, always |
-| Security review | None | Once, after the branch review, when the first risky area applies: `security-review.md` |
+Code that migrates or deletes data is reviewed before it runs on anything but test data.

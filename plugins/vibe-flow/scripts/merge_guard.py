@@ -67,6 +67,28 @@ def merges(args: List[str]) -> bool:
     return bool(writes) and any(re.search(r"/pulls/\d+/merge$|/merges$", word) for word in args)
 
 
+def merges_gitlab(args: List[str]) -> bool:
+    plain, skip = [], False
+    for word in args:
+        if skip:
+            skip = False
+        elif word in ("-R", "--repo", "--hostname", "-X", "--method"):
+            skip = True
+        elif not word.startswith("-"):
+            plain.append(word)
+    if plain[:2] in (["mr", "merge"], ["mr", "accept"]):
+        return True
+    if plain[:1] == ["mr"] and any(word.split("=")[0] == "--auto-merge" for word in args):
+        return True
+    return plain[:1] == ["api"] and any(
+        re.search(r"/merge_requests/\d+/merge(\?|$)", word) or "mergeRequestAccept" in word for word in args
+    )
+
+
+def merges_bitbucket(args: List[str]) -> bool:
+    return any(re.search(r"api\.bitbucket\.org/.*/pullrequests/\d+/merge/?(\?|$)", word) for word in args)
+
+
 def after_git_options(args: List[str]) -> List[str]:
     i = 0
     while i < len(args) and args[i].startswith("-"):
@@ -119,7 +141,13 @@ def reason(line: str, cwd: str) -> str:
         return ""
     for words in commands(line):
         gh = after_program(words, "gh")
-        if gh is not None and merges(gh):
+        glab = after_program(words, "glab")
+        curl = after_program(words, "curl")
+        if (
+            (gh is not None and merges(gh))
+            or (glab is not None and merges_gitlab(glab))
+            or (curl is not None and merges_bitbucket(curl))
+        ):
             return "vibe-flow never merges: the owner merges the pull request."
         args = after_program(words, "git")
         if args is None:
