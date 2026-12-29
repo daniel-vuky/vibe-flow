@@ -1,0 +1,28 @@
+{
+  "description": "During a run, stops merging and pushing to the default branch. Notes which model each agent runs on.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/scripts/merge_guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/scripts/agent_log.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

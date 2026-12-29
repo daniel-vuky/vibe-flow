@@ -1,0 +1,90 @@
+{
+  "folder": "plugins/vibe-flow",
+  "manifest": ".claude-plugin/plugin.json",
+  "names": {
+    "command": "/vibe-flow:{}",
+    "skill": "vibe-flow:{}",
+    "agent": "vibe-flow:{}"
+  },
+  "values": {
+    "root": "${CLAUDE_PLUGIN_ROOT}",
+    "prefix": "/vibe-flow",
+    "arguments": "$ARGUMENTS",
+    "rules_file": "CLAUDE.md",
+    "rules_files": "CLAUDE.md or CLAUDE.local.md",
+    "skills_folder": ".claude/skills/"
+  },
+  "frontmatter": {
+    "agents/implementer.md": [
+      "model: opus",
+      "tools: Read, Edit, Write, Bash, Grep, Glob, Skill"
+    ],
+    "agents/reviewer.md": [
+      "model: fable",
+      "effort: high",
+      "tools: Read, Grep, Glob"
+    ],
+    "skills/add-adr/SKILL.md": [
+      "argument-hint: \"[decision]\""
+    ],
+    "skills/brainstorming-request/SKILL.md": [
+      "argument-hint: \"[what you want] [auto]\"",
+      "disable-model-invocation: true"
+    ],
+    "skills/check-comments/SKILL.md": [
+      "argument-hint: \"[pull request number or link]\""
+    ],
+    "skills/create-ticket/SKILL.md": [
+      "argument-hint: \"[bug or small feature]\""
+    ],
+    "skills/new-project/SKILL.md": [
+      "argument-hint: \"[idea]\""
+    ],
+    "skills/project-brainstorming/SKILL.md": [
+      "argument-hint: \"[idea]\""
+    ],
+    "skills/setup/SKILL.md": [
+      "argument-hint: \"[update]\""
+    ],
+    "skills/start-ticket/SKILL.md": [
+      "argument-hint: \"[ticket ID ...] [auto]\"",
+      "disable-model-invocation: true"
+    ],
+    "skills/ui-design/SKILL.md": [
+      "argument-hint: \"[path or link to a design]\""
+    ],
+    "skills/use-cases/SKILL.md": [
+      "argument-hint: \"[what to add or change]\""
+    ]
+  },
+  "forbidden": [
+    "\\$vibe-flow",
+    "Codex"
+  ],
+  "allowed": {},
+  "missing": [],
+  "generated": {
+    "scripts/host.json": {
+      "tool": "Claude Code",
+      "targets": [
+        "CLAUDE.md",
+        ".claude/CLAUDE.md"
+      ],
+      "local_file": "CLAUDE.local.md",
+      "imports": "AGENTS.md",
+      "hidden_by": [],
+      "size_limit": null,
+      "attribution": true,
+      "marker": "",
+      "code_model": "opus",
+      "review_model": "fable",
+      "other": {
+        "tool": "Codex",
+        "marker": "tool=codex ",
+        "files": [
+          "AGENTS.md"
+        ]
+      }
+    }
+  }
+}

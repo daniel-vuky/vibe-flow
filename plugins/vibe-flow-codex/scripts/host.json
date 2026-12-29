@@ -1,0 +1,25 @@
+{
+  "tool": "Codex",
+  "targets": [
+    "AGENTS.md"
+  ],
+  "local_file": null,
+  "imports": null,
+  "hidden_by": [
+    "AGENTS.override.md"
+  ],
+  "size_limit": 32768,
+  "attribution": false,
+  "marker": "tool=codex ",
+  "code_model": "gpt-6.2-sol",
+  "review_model": "gpt-6.3-astra",
+  "other": {
+    "tool": "Claude Code",
+    "marker": "",
+    "files": [
+      "CLAUDE.md",
+      ".claude/CLAUDE.md",
+      "CLAUDE.local.md"
+    ]
+  }
+}

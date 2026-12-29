@@ -1,0 +1,22 @@
+{
+  "tool": "Claude Code",
+  "targets": [
+    "CLAUDE.md",
+    ".claude/CLAUDE.md"
+  ],
+  "local_file": "CLAUDE.local.md",
+  "imports": "AGENTS.md",
+  "hidden_by": [],
+  "size_limit": null,
+  "attribution": true,
+  "marker": "",
+  "code_model": "opus",
+  "review_model": "fable",
+  "other": {
+    "tool": "Codex",
+    "marker": "tool=codex ",
+    "files": [
+      "AGENTS.md"
+    ]
+  }
+}

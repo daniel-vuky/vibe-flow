@@ -9,9 +9,9 @@
 <a href="#-where-it-works"><img src="https://img.shields.io/badge/works_with-GitHub_·_GitLab_·_Bitbucket-0d9488?style=for-the-badge" alt="Works with GitHub, GitLab and Bitbucket" /></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-d97706?style=for-the-badge" alt="MIT licence" /></a>
 
-**A [Claude Code](https://code.claude.com/docs) plugin that takes a project from an idea to reviewed pull requests, one approved step at a time.**
+**A [Claude Code](https://code.claude.com/docs) plugin that takes a project from an idea to reviewed pull requests, one approved step at a time.** There is also a version for [Codex](#-codex), which nobody has tried yet.
 
-[Quick start](#-quick-start) · [Commands](#-commands) · [How a ticket is built](#-how-a-ticket-is-built) · [Where it works](#-where-it-works) · [Configuration](#%EF%B8%8F-configuration) · [Safety](#-safety-and-limits)
+[Quick start](#-quick-start) · [Commands](#-commands) · [How a ticket is built](#-how-a-ticket-is-built) · [Where it works](#-where-it-works) · [Configuration](#%EF%B8%8F-configuration) · [Codex](#-codex) · [Safety](#-safety-and-limits)
 
 </div>
 
@@ -215,6 +215,59 @@ The last four are a file or folder in the repository, or `none` if the project d
 
 </details>
 
+<img src="assets/divider.svg" width="100%" alt="" />
+
+## 🧪 Codex
+
+> [!WARNING]
+> **Untested.** This version is written from Codex's documentation and source (0.180.0). No ticket has been run with it yet. Try it in a test repository first.
+
+```bash
+codex plugin marketplace add daniel-vuky/vibe-flow
+```
+
+```bash
+codex plugin add vibe-flow@vibe-flow
+```
+
+Start a new session, then review and trust the two hooks of vibe-flow with `/hooks`, or under Settings > Hooks in the desktop app. Codex asks again after each update. One hook stops merges, the other notes which model each agent runs on. A build does not start without the first.
+
+The commands are the same, typed as `$vibe-flow:setup`, `$vibe-flow:start-ticket` and so on. What differs:
+
+| | Claude Code | Codex |
+|---|---|---|
+| Rules and settings | `CLAUDE.md` or `CLAUDE.local.md` | `AGENTS.md` |
+| Models by default | `opus` writes, `fable` reviews | `gpt-6.2-sol` writes, `gpt-6.3-astra` reviews; any two models of your account |
+| Reviewer | Can only read | Could write; the lead checks that it did not |
+| Commits, pushes, `gh`, Docker | By your permission settings | Codex asks for approval, unless you allowed the command for good |
+| Not there | | `add-skills`, `audit-skills`, `optimize-claude-md`, and drawing screens: `ui-design` takes a design you supply |
+
+**One tool per project.** Setup refuses when the project already uses vibe-flow in the other tool, and says how to change over.
+
+For Jira:
+
+```bash
+codex mcp add atlassian --url https://mcp.atlassian.com/v2/mcp
+```
+
+```bash
+codex mcp login atlassian
+```
+
+<details>
+<summary><b>Help to test it</b></summary>
+
+In a test repository with a board, try these and [open an issue](https://github.com/daniel-vuky/vibe-flow/issues) with what happened, also when it worked:
+
+1. One small ticket and one of several tasks, each to an open pull request. Two different models did the work, and the pull request shows how each criterion was checked.
+2. A pull request with mistakes you planted. The review finds them.
+3. Ask it to merge, and to push to the default branch. Both are refused, also for an agent.
+4. Close the session during a build and continue; refuse an approval; set a model that does not exist; do not trust the hooks. Each time it stops and says why, or goes on where it was.
+
+</details>
+
+<img src="assets/divider.svg" width="100%" alt="" />
+
 ## 🔒 Safety and limits
 
 - **It never merges.** During a build, a hook also stops Claude from merging and from pushing to the default branch. It catches mistakes; it does not replace [branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
@@ -235,6 +288,8 @@ claude plugin marketplace update vibe-flow
 claude plugin update vibe-flow@vibe-flow
 ```
 
+On Codex, run `codex plugin marketplace upgrade vibe-flow` and `codex plugin add vibe-flow@vibe-flow`, trust the hooks again, then `$vibe-flow:setup update` in each project.
+
 Remove:
 
 ```bash
@@ -245,11 +300,13 @@ claude plugin uninstall vibe-flow@vibe-flow
 claude plugin marketplace remove vibe-flow
 ```
 
-Your projects keep their files. To clean one up, delete from `CLAUDE.md` everything between the `vibe-flow:begin` and `vibe-flow:end` markers, and the section `## Flow settings`.
+On Codex: `codex plugin remove vibe-flow@vibe-flow` and `codex plugin marketplace remove vibe-flow`.
+
+Your projects keep their files. To clean one up, delete from `CLAUDE.md` (`AGENTS.md` on Codex) everything between the `vibe-flow:begin` and `vibe-flow:end` markers, and the section `## Flow settings`.
 
 ## 🤝 Support and credits
 
-Report bugs and ideas in [Issues](https://github.com/daniel-vuky/vibe-flow/issues), with the command and the plugin version. They are public, so leave out secrets and private code.
+Report bugs and ideas in [Issues](https://github.com/daniel-vuky/vibe-flow/issues), with the command, the tool and the plugin version. The text of both plugins comes from [`src/`](src/README.md). They are public, so leave out secrets and private code.
 
 Includes [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) and ideas from [superpowers](https://github.com/obra/superpowers), both MIT; see [SOURCES.md](plugins/vibe-flow/SOURCES.md). vibe-flow itself is [MIT](LICENSE) too.
 
