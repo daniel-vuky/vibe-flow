@@ -9,10 +9,11 @@ GitLab.com or a GitLab of one's own. A merge request is what this plugin calls a
 | Open | `glab mr create --source-branch <branch> --target-branch <default branch> --title <title> --description-file <file> --assignee <username> --label '<label>' --yes`. Use only labels from the list: GitLab makes a label it does not know. Without `assignee`, take `username` from `glab api user` |
 | Look after opening | `glab mr view <number> --output json`: `assignees`, `labels`; add what is missing once with `glab mr update <number> --assignee <username> --label '<label>' --yes` |
 | Change the text | `glab mr update <number> --description-file <file> --yes` |
+| One merge request | `glab mr view <number> --output json`: `title`, `description`, `state`, `source_branch`, `sha`, `web_url` |
+| All open ones | `glab mr list --per-page 100 --output json` |
 | Find by branch | `glab mr list --all --source-branch <branch> --output json`: `iid`, `web_url`, `state`, `sha`, `target_branch` |
 | Find by ticket | `glab mr list --all --search '<ID>' --output json` |
 | Failed checks | `glab api projects/:id/merge_requests/<number>/pipelines`, the newest; then `glab api --paginate projects/:id/pipelines/<id>/jobs`, and `glab api projects/:id/jobs/<id>/trace` for the log |
-| Line of a finished ticket | `Closes #12` |
 
 Never use `--auto-merge`.
 

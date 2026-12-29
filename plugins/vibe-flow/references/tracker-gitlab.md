@@ -16,6 +16,7 @@ If the first fails, stop and tell the owner what is missing.
 | What | How |
 |---|---|
 | Tickets in a state, in order | `glab issue list --label 'Ready' --order relative_position --sort asc --per-page 100 --output json` |
+| Tickets in Backlog | `glab issue list --not-label 'Ready' --not-label 'In progress' --not-label 'In review' --per-page 100 --output json` |
 | Next ticket | The first of those |
 | A ticket by its ID (`UC-07`, `SU-01`) | `glab issue list --all --search 'UC-07' --in title --output json`, then keep only titles that start with `UC-07:`, or with the ID and one letter, `UC-07a:`, for a use case that was split |
 | One ticket | `glab api projects/:id/issues/12`, and `glab api --paginate projects/:id/issues/12/notes` for the comments. Leave out notes with `system: true` |

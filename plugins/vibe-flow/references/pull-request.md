@@ -26,7 +26,7 @@ When its check fails, stop and tell the owner what they have to do. On GitLab a 
    | `docs` | `documentation`, `docs` |
    | any other | `chore` |
 
-2. The labels of each ticket it finishes, as far as this repository has them.
+2. The labels of each ticket it finishes, as far as this repository has them, but never one that is a state of `tracker_statuses`.
 3. The area it touches, if there is a label for it.
 
 **Create it** with "Open" in the host file, the text always from a file. Leave out a label whose name has a quote, a backtick or a `$`. If the host refuses the assignee, use the signed-in account instead; if it refuses a label, leave out that one only. Tell the owner about either.

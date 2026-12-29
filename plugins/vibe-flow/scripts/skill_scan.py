@@ -71,7 +71,7 @@ WEAK = {
     "declares-hooks": r"^hooks\s*:|\"(?:PreToolUse|PostToolUse|SessionStart|UserPromptSubmit|Stop)\"\s*:",
     "installs-packages": r"\b(?:npm|pnpm|yarn|pip3?|uv|brew|cargo|gem|go)\s+(?:install|add|i|get)\b|\bnpx\s|\buvx\s",
     "uses-sudo": r"\bsudo\b",
-    "changes-remote-git": r"git\s+push\b|gh\s+(?:pr\s+merge|release|secret|api)\b",
+    "changes-remote-git": r"git\s+push\b|gh\s+(?:pr\s+merge|release|secret|api)\b|glab\s+(?:mr\s+(?:merge|accept)|release|variable|api)\b",
 }
 SIGNALS = [(name, re.compile(rule, re.I | re.M), True) for name, rule in STRONG.items()]
 SIGNALS += [(name, re.compile(rule, re.I | re.M), False) for name, rule in WEAK.items()]

@@ -12,7 +12,7 @@ Write every message to the owner in the project's chat language: `chat_language`
 
 ## 1. Check
 
-Read `## Flow settings` in CLAUDE.md or CLAUDE.local.md. If `tracker`, `tracker_project` or `assignee` is unset, ask for it and offer to save it and commit that, with `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/claude_md_diff.py" --set <key>=<value>` and then `claude_md_apply.py` with the same options and `--plan <ID>`. The commit goes on `docs/planning` while that branch is open, else on `chore/flow-settings` from the default branch, with an offer to open its pull request by `${CLAUDE_PLUGIN_ROOT}/references/pull-request.md`. If the settings are missing altogether, `/vibe-flow:setup` comes first.
+Read `## Flow settings` in CLAUDE.md or CLAUDE.local.md. If `tracker`, `tracker_project` or `assignee` (not with the code on Bitbucket) is unset, ask for it and offer to save it and commit that, with `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/claude_md_diff.py" --set <key>=<value>` and then `claude_md_apply.py` with the same options and `--plan <ID>`. The commit goes on `docs/planning` while that branch is open, else on `chore/flow-settings` from the default branch, with an offer to open its pull request by `${CLAUDE_PLUGIN_ROOT}/references/pull-request.md`. If the settings are missing altogether, `/vibe-flow:setup` comes first.
 
 Follow `${CLAUDE_PLUGIN_ROOT}/references/tracker-<tracker>.md` for everything on the tracker. If that file does not exist, this plugin does not support that tracker yet: say so and stop. **The owner connects the tracker; you only check it.** When the check fails, stop and say exactly what they need to do.
 

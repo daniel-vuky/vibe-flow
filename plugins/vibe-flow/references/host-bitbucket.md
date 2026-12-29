@@ -21,11 +21,12 @@ curl -sS --netrc --fail-with-body "https://api.bitbucket.org/2.0/repositories/<w
 | Labels here | None. The type at the start of the title says what kind of work it is |
 | Open | `POST <api>/pullrequests` with `title`, `description`, `source.branch.name` and `destination.branch.name`. The address is `links.html.href` in the answer |
 | Look after opening | Nothing to add. Leave `assignee` out and say so once in the report |
-| Change the text | `PUT <api>/pullrequests/<number>` with `title` and `description` |
+| Change the text | `PUT <api>/pullrequests/<number>` with `title`, `description` and the `reviewers` it has now |
+| One pull request | `GET <api>/pullrequests/<number>` |
+| All open ones | `GET <api>/pullrequests?state=OPEN&pagelen=50` |
 | Find by branch | `curl -sS --netrc --fail-with-body -G <api>/pullrequests --data-urlencode 'q=source.branch.name="<branch>"' -d state=OPEN -d state=MERGED -d state=DECLINED`: `id`, `state`, `source.commit.hash` (short), `destination.branch.name` |
 | Find by ticket | The same, with `q=title ~ "<ID>"` |
-| Failed checks | `GET <api>/pullrequests/<number>/statuses`: `state` `FAILED`, and `url` for the log. If that log cannot be read, ask the owner for it |
-| Line of a finished ticket | As `tracker-jira.md` says |
+| Failed checks | `GET <api>/pullrequests/<number>/statuses`: `state` `FAILED`. For Bitbucket's own pipelines, take the newest of `GET <api>/pipelines?target.branch=<branch>&sort=-created_on`, then `GET <api>/pipelines/<uuid>/steps` and `GET <api>/pipelines/<uuid>/steps/<uuid>/log` (`-L`, the braces of a uuid as `%7B` and `%7D`). For another system, ask the owner for the log |
 
 ## Comments
 

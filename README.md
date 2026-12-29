@@ -4,11 +4,9 @@
 
 <img src="assets/header.svg" alt="vibe-flow: from an idea to reviewed pull requests" width="100%" />
 
-<br /><br />
-
 <a href="plugins/vibe-flow/.claude-plugin/plugin.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdaniel-vuky%2Fvibe-flow%2Fmain%2Fplugins%2Fvibe-flow%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&style=for-the-badge&color=7c3aed" alt="Version" /></a>
 <a href="https://code.claude.com/docs/en/plugins"><img src="https://img.shields.io/badge/Claude_Code-plugin-db2777?style=for-the-badge" alt="Claude Code plugin" /></a>
-<a href="#-where-it-works"><img src="https://img.shields.io/badge/GitHub_·_GitLab_·_Bitbucket-works_with-0d9488?style=for-the-badge" alt="Works with GitHub, GitLab and Bitbucket" /></a>
+<a href="#-where-it-works"><img src="https://img.shields.io/badge/works_with-GitHub_·_GitLab_·_Bitbucket-0d9488?style=for-the-badge" alt="Works with GitHub, GitLab and Bitbucket" /></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-d97706?style=for-the-badge" alt="MIT licence" /></a>
 
 **A [Claude Code](https://code.claude.com/docs) plugin that takes a project from an idea to reviewed pull requests, one approved step at a time.**
@@ -204,6 +202,7 @@ The plugin never signs in for you, and it does not create a board. A board needs
 |---|---|
 | [Claude Code](https://code.claude.com/docs) | With access to the two models you choose; `opus` and `fable` by default |
 | Python 3.9 or newer, as `python3` | Runs the plugin's own scripts. No packages to install |
+| [GitHub CLI](https://cli.github.com), signed in | For `add-skills`, also with another code host: official skills are published on GitHub |
 | Docker and `make` | The [shared rules](#shared-rules) have Claude run your project's build and test tools in Docker through `make`. To work another way, say so in your own part of `CLAUDE.md` |
 | [Node.js](https://nodejs.org) | Only for the security review of a ticket and for `security-audit` |
 
@@ -296,7 +295,7 @@ claude plugin uninstall vibe-flow@vibe-flow
 claude plugin marketplace remove vibe-flow
 ```
 
-Everything in your projects stays. To clean up a project, delete from `CLAUDE.md` the text from the `vibe-flow:begin` marker to the `vibe-flow:end` marker, and the section `## Flow settings`. Then remove what you no longer want from [the files above](#what-changes-in-your-project).
+Everything in your projects stays. To clean up a project, delete from `CLAUDE.md` the text from the `vibe-flow:begin` marker to the `vibe-flow:end` marker, and the section `## Flow settings`. Then remove what you no longer want from [the files above](#-what-changes-in-your-project).
 
 ## 🤝 Support
 
