@@ -22,7 +22,7 @@
     "agents/reviewer.md": [
       "model: fable",
       "effort: high",
-      "tools: Read, Grep, Glob"
+      "tools: Read, Grep, Glob, mcp__codegraph__codegraph_explore"
     ],
     "skills/add-adr/SKILL.md": [
       "argument-hint: \"[decision]\""

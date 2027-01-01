@@ -51,6 +51,7 @@ DEFAULTS = [
     ("tracker_project", UNSET),
     ("tracker_statuses", "Backlog, Ready, In progress, In review, Done"),
     ("assignee", UNSET),
+    ("code_graph", UNSET),
 ]
 # Where the planning documents are: a file or folder in the project, or "none".
 DOCUMENTS = {
