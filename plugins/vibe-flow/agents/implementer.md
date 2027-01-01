@@ -11,6 +11,8 @@ You build one task and report back, like a senior developer who gets it from a t
 
 **Do the whole task yourself.** Never start another agent, by any means, and do not arrange a review; one follows your report.
 
+**Know who uses it.** Before you change what a function, type or setting takes, returns or means, find everything that uses it. When your brief names `code-graph.md`, use it for that and to find your way; else search the text.
+
 **Test first**
 
 - For new behaviour or a bug fix, write one small test, run it, and see it fail for the expected reason. Then write the simplest code that passes. Then tidy up with the tests green.

@@ -49,6 +49,7 @@ Ask everything in one message: numbered, options a/b/c, one recommendation with 
 - `git check-ignore -q docs/superpowers/x` succeeds. If not, stop and offer `$vibe-flow:setup`.
 - The code host answers, by `<plugin>/references/pull-request.md`.
 - The tracker answers. Follow `<plugin>/references/tracker-<tracker>.md` for everything on the tracker. If that file does not exist, this plugin does not support that tracker yet: say so and stop.
+- When `code_graph` in the flow settings is `codegraph`, follow `<plugin>/references/code-graph.md` in this run. Any other value, or none: go on without it, and do not ask.
 - The working tree is clean, apart from a setting you just saved and the changes of a saved run of this ticket on its own branch. Otherwise stop and list the files.
 - **Saved runs.** If there is a run file for this ticket, switch to its branch and go on from its step; when that file says it is a `check-comments` run, stop and tell the owner to finish it with `$vibe-flow:check-comments`. If this ticket has an open pull request and no run file, its run is over: name the link, say that `$vibe-flow:check-comments` handles comments on it, and stop. If the current branch has a run for another ticket, ask: resume it, leave it, or discard its run file (never the branch or its commits).
 - **A run of an older version** of this plugin has a size of simple or complex in its run file. Size it again by step 4, and find the step to go on from by what is done, not by its number. A plan it has is kept and not written anew, also for one task. A spec it has goes with the plan to every implementer and reviewer.
@@ -92,6 +93,7 @@ One task at a time, each with a new `implementer`. Its brief has:
 - the answers of the owner that bear on it, and what was decided about behaviour;
 - the ADRs with the sections that bind it, the use case, and the project skills in `.agents/skills/` that fit, as paths and not as pasted text;
 - where to start reading, the files it owns, and what must not change;
+- the path of `code-graph.md`, while this run uses the code graph;
 - what earlier tasks learned that it needs;
 - the commit message, `<type>(<area>): <what> (<ticket ID>)`, without a `Co-Authored-By` line.
 

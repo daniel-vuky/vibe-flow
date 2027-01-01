@@ -18,7 +18,7 @@ The plan is `docs/superpowers/plans/<ticket-id>-<slug>.md`, with these parts:
 
 Such a row in part 4: `reserveStock(items) -> reservationId`, error `OutOfStock`, sync, made by task 1, used by tasks 2 and 3.
 
-**Not in a plan:** the body of a function, an algorithm, a list of expected outputs, the text of a test, or the result of a trial run. Do not write or run any part of the solution while you plan. What only running can show is shown by the real code and its tests. Reading the code, to see that a name or a caller exists, is part of planning.
+**Not in a plan:** the body of a function, an algorithm, a list of expected outputs, the text of a test, or the result of a trial run. Do not write or run any part of the solution while you plan. What only running can show is shown by the real code and its tests. Reading the code, to see that a name or a caller exists, is part of planning. With a code graph, ask it who uses each thing in part 4 that exists already.
 
 It is done when each row of both tables has one task that makes it, and every task can be built without asking what another one does.
 

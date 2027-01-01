@@ -135,12 +135,29 @@ Settings are in `AGENTS.md`, under `## Flow settings`. Edit them there, or ask `
 | `tracker_project` | `unset` | GitHub: `<owner>/<project number>`. GitLab: `<group>/<project>`. Jira: `<site>/<KEY>`, such as `acme.atlassian.net/SHOP`. In a public repository, that address becomes public |
 | `tracker_statuses` | `Backlog, Ready, In progress, In review, Done` | Your names for the five states, in this order |
 | `assignee` | `unset` | Login on the code host for tickets and pull requests. While unset, pull requests go to the account that is signed in. Not used for Bitbucket pull requests or Jira tickets |
+| `code_graph` | `unset` | `codegraph` to find code with [CodeGraph](#large-projects), or `none`. Setup asks once; no other command does |
 | `brief` | `docs/product/brief.md` | Product brief |
 | `use_cases` | `docs/use-cases` | Use cases |
 | `ui_design` | `docs/ui-design` | Screens |
 | `adrs` | `docs/decisions` | Technical decisions. Starts as the folder in `.adr-dir`, if you have one |
 
 The last four are a file or folder in the repository, or `none` if the project does without.
+
+### Large projects
+
+[CodeGraph](https://github.com/colbymchenry/codegraph) is optional and recommended, above all for large projects. It keeps an index of the code on your machine, so that Codex finds callers and the right files without reading everything. Set it up once, in the project:
+
+```bash
+npm install -g @colbymchenry/codegraph
+```
+
+```bash
+codegraph init --local-only
+```
+
+Then run `$vibe-flow:setup` and choose it. The answer is saved in `AGENTS.md`. On a machine without CodeGraph a build works as before.
+
+It sends anonymous usage numbers; `codegraph telemetry off` stops that.
 
 ### What changes in your project
 

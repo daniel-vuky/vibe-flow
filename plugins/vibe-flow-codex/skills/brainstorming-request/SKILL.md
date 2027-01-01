@@ -25,7 +25,7 @@ Step 1 of `start-ticket`, without the tracker but with the code host: `tracker`,
 
 ## 2. Look
 
-Read the code the request touches, and the use cases, screens and ADRs of the area, where `<plugin>/references/documents.md` says. Never ask what is already answered there. For a bug, find out how to see it.
+Read the code the request touches, and the use cases, screens and ADRs of the area, where `<plugin>/references/documents.md` says. When `code_graph` in the flow settings is `codegraph`, find the code by `<plugin>/references/code-graph.md`. Never ask what is already answered there. For a bug, find out how to see it.
 
 Say so and recommend another way, and let the owner choose, when the request:
 
